@@ -431,9 +431,14 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--blanco);
   display: block;
 }
+.is-hidden {
+  display: none !important;
+}
 .visor-podcast {
-  padding: 28px 26px;
-  max-width: 820px;
+  padding: 24px 24px 30px;
+  max-width: 840px;
+  width: 100%;
+  margin: 0 auto;
 }
 .podcast-card {
   background: var(--blanco);
@@ -446,6 +451,430 @@ button { font-family: inherit; cursor: pointer; }
 }
 .podcast-card h3 { color: var(--verde); font-size: 1.15rem; margin-bottom: 6px; }
 .podcast-card audio { width: 100%; margin: 14px 0 10px; }
+
+/* Reproductor Estudio Podcast FET (estilo Tiempos, Recursos y Costos) */
+.studio-shell {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.booth-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #dfe5e2;
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(16, 36, 30, 0.05), 0 8px 24px rgba(16, 36, 30, 0.07);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.booth-stage {
+  position: relative;
+  background: radial-gradient(circle at center, #25343c 0%, #161f24 100%);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.host-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.25s ease;
+}
+.booth-card:not(.is-playing) .host-video {
+  filter: brightness(0.76) saturate(0.88);
+}
+.booth-overlay-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  pointer-events: none;
+  z-index: 4;
+}
+.on-air-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(22, 31, 36, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #e2e8f0;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.on-air-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+.booth-card.is-playing .on-air-badge {
+  background: rgba(153, 27, 27, 0.9);
+  border-color: rgba(254, 202, 202, 0.7);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+}
+.booth-card.is-playing .on-air-dot {
+  background: #ff4d4d;
+  animation: pulseDot 1s infinite ease-in-out;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+.booth-center-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 28, 0.22);
+  transition: opacity 0.2s ease;
+  z-index: 3;
+}
+.booth-card.is-playing .booth-center-play {
+  opacity: 0;
+  pointer-events: none;
+}
+.center-play-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #1a2421;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.booth-stage:hover .center-play-circle {
+  transform: scale(1.07);
+}
+.booth-overlay-bottom {
+  position: absolute;
+  bottom: 16px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+.booth-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: rgba(22, 31, 36, 0.74);
+  opacity: 0.32;
+  transition: opacity 0.2s ease;
+}
+.booth-card.is-playing .booth-eq {
+  opacity: 1;
+}
+.booth-eq span {
+  display: block;
+  width: 3.5px;
+  height: 5px;
+  border-radius: 3px;
+  background: #f59e0b;
+}
+.booth-card.is-playing .booth-eq span {
+  animation: eqBounce 0.75s infinite ease-in-out alternate;
+}
+.booth-card.is-playing .booth-eq span:nth-child(2) { animation-delay: 0.12s; background: #34d399; }
+.booth-card.is-playing .booth-eq span:nth-child(3) { animation-delay: 0.25s; }
+.booth-card.is-playing .booth-eq span:nth-child(4) { animation-delay: 0.08s; background: #34d399; }
+.booth-card.is-playing .booth-eq span:nth-child(5) { animation-delay: 0.32s; }
+.booth-card.is-playing .booth-eq span:nth-child(6) { animation-delay: 0.18s; background: #34d399; }
+@keyframes eqBounce {
+  0% { height: 4px; }
+  100% { height: 17px; }
+}
+.video-fs-btn {
+  pointer-events: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(22, 31, 36, 0.8);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.video-fs-btn:hover {
+  background: rgba(18, 38, 32, 0.95);
+  transform: scale(1.06);
+}
+.video-progress-hit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-top: 14px;
+  cursor: pointer;
+  z-index: 6;
+  touch-action: none;
+}
+.video-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.24);
+  position: relative;
+  transition: height 0.14s ease, background 0.14s ease;
+}
+.video-progress-hit:hover .video-progress-track,
+.video-progress-hit.is-dragging .video-progress-track,
+.video-progress-hit:focus-visible .video-progress-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.34);
+}
+.video-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3baa49 0%, #93c13e 65%, #fedc03 100%);
+  position: relative;
+  transition: width 0.08s linear;
+}
+.video-progress-hit.is-dragging .video-progress-fill {
+  transition: none;
+}
+.video-progress-knob {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fedc03;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.14s ease;
+}
+.video-progress-hit:hover .video-progress-knob,
+.video-progress-hit.is-dragging .video-progress-knob,
+.video-progress-hit:focus-visible .video-progress-knob {
+  transform: translateY(-50%) scale(1);
+}
+.video-progress-tooltip {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(18, 38, 32, 0.92);
+  border: 1px solid rgba(254, 220, 3, 0.45);
+  color: #ffffff;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.video-progress-hit:hover .video-progress-tooltip,
+.video-progress-hit.is-dragging .video-progress-tooltip {
+  opacity: 1;
+}
+.booth-stage:fullscreen,
+.booth-stage:-webkit-full-screen {
+  background: #0d1417;
+  max-height: none;
+  border-radius: 0;
+}
+.booth-stage:fullscreen .host-video,
+.booth-stage:-webkit-full-screen .host-video {
+  object-fit: contain;
+}
+.booth-stage:fullscreen .video-progress-track,
+.booth-stage:-webkit-full-screen .video-progress-track {
+  height: 5px;
+}
+.booth-stage:fullscreen .video-progress-hit:hover .video-progress-track,
+.booth-stage:fullscreen .video-progress-hit.is-dragging .video-progress-track {
+  height: 9px;
+}
+.player-console {
+  background: #fbfcfb;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.collapsible-bar {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.22s ease, opacity 0.2s ease, margin 0.2s ease;
+  margin-bottom: 0;
+}
+.collapsible-bar.is-open {
+  max-height: 54px;
+  opacity: 1;
+  margin-bottom: 12px;
+}
+.volume-drawer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 260px;
+  margin: 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dfe5e2;
+}
+.mini-mute-btn {
+  border: none;
+  background: transparent;
+  color: #1a2421;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.volume-slider {
+  flex: 1;
+  accent-color: #15803d;
+  cursor: pointer;
+  height: 5px;
+}
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sym-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #c3cdc8;
+  background: #ffffff;
+  color: #1a2421;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 36, 30, 0.08), 0 2px 6px rgba(16, 36, 30, 0.05);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sym-btn:hover {
+  background: #f4f7f5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 36, 30, 0.09);
+}
+.sym-btn.is-active {
+  background: #d1fae5;
+  border-color: #9bdcb7;
+  color: #065f46;
+}
+.sym-btn-play {
+  width: 54px;
+  height: 54px;
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
+}
+.sym-btn-play:hover {
+  background: #166534;
+  border-color: #166534;
+}
+.sym-btn-play .icon-play-svg {
+  margin-left: 2px;
+}
+.sym-btn-rate {
+  width: auto;
+  min-width: 44px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.controls-divider {
+  width: 1px;
+  height: 24px;
+  background: #dfe5e2;
+  margin: 0 2px;
+}
+.downloads-bottom {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  border: 1px solid #c3cdc8;
+  box-shadow: 0 1px 2px rgba(16, 36, 30, 0.08), 0 2px 6px rgba(16, 36, 30, 0.05);
+  text-decoration: none;
+  color: #1a2421;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.dl-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 36, 30, 0.11);
+}
+.dl-btn-audio {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #f0cf7b;
+}
+.studio-extra {
+  width: 100%;
+}
+.studio-note {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--texto);
+  text-align: center;
+  margin: 2px 0 0;
+}
+@media (max-width: 540px) {
+  .visor-podcast { padding: 16px 14px 24px; }
+  .downloads-bottom { flex-direction: column; }
+  .dl-btn { justify-content: center; }
+}
 .caja-inst {
   background: var(--lima-clara);
   border-left: 6px solid var(--lima);
@@ -844,11 +1273,13 @@ const RECURSOS = [
   {
     id: "r-13", diaId: "dia3", diaTexto: "Día 3 · Ciberseguridad para sistemas de IA",
     codigo: "1.3", fase: "Inmersión conceptual", titulo: "Lectura y Podcast: Ciberseguridad para sistemas de IA",
-    tipo: "PDF + Audio MP3", disponible: true,
+    tipo: "PDF + Video Podcast", disponible: true,
     archivo: "Unidad%201/U1_03_Lectura_Ciberseguridad_IA.pdf", archivoNombre: "Unidad 1/U1_03_Lectura_Ciberseguridad_IA.pdf",
     audio: "Unidad%201/U1_03_Podcast_Ciberseguridad_IA%20(1).mp3", audioNombre: "Unidad 1/U1_03_Podcast_Ciberseguridad_IA (1).mp3",
+    podcastVideo: "Unidad%201/U1_03_Podcast_Video_Ciberseguridad_IA.mp4",
+    podcastDownloadName: "Podcast_1.3_Ciberseguridad_IA_FET.mp3",
     audioPregunta: "Después de escuchar, ¿qué activo de un sistema de IA te parece más difícil de proteger en tu organización y qué función del NIST CSF 2.0 lo atendería?",
-    audioNota: "Audio generado con inteligencia artificial a partir de la lectura 1.3 y del NIST CSF 2.0 en español, revisado por el docente.",
+    audioNota: "Video y audio generados con inteligencia artificial a partir de la lectura 1.3 y del NIST CSF 2.0 en español, revisados por el docente.",
     modo: "lectura-audio",
     descripcion: "Lectura guía 2 («Fundamentos de ciberseguridad para sistemas de IA»): tríada CIA, amenaza/vulnerabilidad/riesgo, NIST CSF 2.0, ISO/IEC 27001, Zero Trust y Secure AI by Design."
   },
@@ -891,11 +1322,13 @@ const RECURSOS = [
   {
     id: "r-14", diaId: "dia4", diaTexto: "Día 4 · Límites, marco normativo y autoevaluación",
     codigo: "1.4", fase: "Inmersión conceptual", titulo: "Lectura y Podcast: Marco normativo y ético",
-    tipo: "PDF + Audio MP3", disponible: true,
+    tipo: "PDF + Video Podcast", disponible: true,
     archivo: "Unidad%201/U1_04_Lectura_Marco_Normativo.pdf", archivoNombre: "Unidad 1/U1_04_Lectura_Marco_Normativo.pdf",
     audio: "Unidad%201/U1_04_Podcast_Marco_Normativo%20(1).mp3", audioNombre: "Unidad 1/U1_04_Podcast_Marco_Normativo (1).mp3",
+    podcastVideo: "Unidad%201/U1_04_Podcast_Video_Marco_Normativo.mp4",
+    podcastDownloadName: "Podcast_1.4_Marco_Normativo_FET.mp3",
     audioPregunta: "Después de escuchar, ¿qué norma colombiana y qué marco para gestionar el riesgo de la IA aplicarías a un sistema de IA de tu organización, y por qué?",
-    audioNota: "Audio generado con inteligencia artificial a partir de la lectura 1.4 y revisado por el docente.",
+    audioNota: "Video y audio generados con inteligencia artificial a partir de la lectura 1.4 y revisados por el docente.",
     modo: "lectura-audio",
     descripcion: "Lectura guía 3 («Marco normativo y ético de la IA y la ciberseguridad»): Ley 1581 de 2012, Ley 1273 de 2009, CONPES 4144, MSPI, NIST AI RMF, ISO/IEC 42001 y UNESCO."
   },
@@ -1173,7 +1606,17 @@ function renderRecursosDelDia() {
 // =========================================================
 // VISOR PRINCIPAL
 // =========================================================
+let cleanupPodcastStudio = null;
+
+function limpiarPodcastStudio() {
+  if (typeof cleanupPodcastStudio === "function") {
+    cleanupPodcastStudio();
+    cleanupPodcastStudio = null;
+  }
+}
+
 function seleccionarRecurso(id, subtabPreferida = null) {
+  limpiarPodcastStudio();
   recursoActualId = id;
   const rec = RECURSOS.find(r => r.id === id);
   if (!rec) return;
@@ -1206,8 +1649,12 @@ function seleccionarRecurso(id, subtabPreferida = null) {
     const a2 = document.createElement("a");
     a2.className = "btn";
     a2.href = rec.audio;
-    a2.target = "_blank";
-    a2.rel = "noopener";
+    if (rec.podcastDownloadName) {
+      a2.download = rec.podcastDownloadName;
+    } else {
+      a2.target = "_blank";
+      a2.rel = "noopener";
+    }
     a2.textContent = "Descargar MP3";
     ctrl.appendChild(a2);
   }
@@ -1215,9 +1662,10 @@ function seleccionarRecurso(id, subtabPreferida = null) {
   const subtabs = document.getElementById("v-subtabs");
   if (rec.modo === "lectura-audio") {
     subtabs.style.display = "flex";
+    const podcastTabLabel = rec.podcastVideo ? "Podcast de repaso (Video y audio)" : "Podcast de repaso (Audio MP3)";
     subtabs.innerHTML = `
       <button class="subtab-btn ${subtabActual === "pdf" ? "activo" : ""}" data-st="pdf">Lectura guía (PDF)</button>
-      <button class="subtab-btn ${subtabActual === "audio" ? "activo" : ""}" data-st="audio">Podcast de repaso (Audio MP3)</button>
+      <button class="subtab-btn ${subtabActual === "audio" ? "activo" : ""}" data-st="audio">${podcastTabLabel}</button>
     `;
     subtabs.querySelectorAll(".subtab-btn").forEach(b => {
       b.addEventListener("click", () => seleccionarRecurso(rec.id, b.dataset.st));
@@ -1255,22 +1703,26 @@ function seleccionarRecurso(id, subtabPreferida = null) {
       </div>
     `;
   } else if (rec.modo === "lectura-audio" && subtabActual === "audio") {
-    body.innerHTML = `
-      <div class="visor-podcast">
-        <div class="podcast-card">
-          <h3>Podcast de repaso · Recurso ${rec.codigo}</h3>
-          <p style="font-size:.9rem;margin-bottom:4px">Archivo: <code>${rec.audioNombre}</code></p>
-          <audio controls preload="metadata" src="${rec.audio}">
-            Tu navegador no soporta el reproductor de audio HTML5.
-          </audio>
-          <p style="font-size:.82rem;font-style:italic;margin:0">${rec.audioNota}</p>
+    if (rec.podcastVideo) {
+      renderPodcastStudio(body, rec);
+    } else {
+      body.innerHTML = `
+        <div class="visor-podcast">
+          <div class="podcast-card">
+            <h3>Podcast de repaso · Recurso ${rec.codigo}</h3>
+            <p style="font-size:.9rem;margin-bottom:4px">Archivo: <code>${rec.audioNombre}</code></p>
+            <audio controls preload="metadata" src="${rec.audio}">
+              Tu navegador no soporta el reproductor de audio HTML5.
+            </audio>
+            <p style="font-size:.82rem;font-style:italic;margin:0">${rec.audioNota}</p>
+          </div>
+          <div class="caja-inst">
+            <h4>Pregunta guía para reflexionar</h4>
+            <p style="margin:0">${rec.audioPregunta}</p>
+          </div>
         </div>
-        <div class="caja-inst">
-          <h4>Pregunta guía para reflexionar</h4>
-          <p style="margin:0">${rec.audioPregunta}</p>
-        </div>
-      </div>
-    `;
+      `;
+    }
   } else if (rec.modo === "quiz-pdf" && subtabActual === "quiz") {
     renderQuiz(body);
   } else if (rec.modo === "videos") {
@@ -1290,6 +1742,385 @@ function seleccionarRecurso(id, subtabPreferida = null) {
   document.getElementById("chk-actual").checked = completados.has(recursoActualId);
   renderPasosDias();
   renderRecursosDelDia();
+}
+
+// =========================================================
+// REPRODUCTOR ESTUDIO PODCAST FET (VIDEO + AUDIO INTEGRADO)
+// =========================================================
+function renderPodcastStudio(container, rec) {
+  const wrap = document.createElement("div");
+  wrap.className = "visor-podcast";
+
+  const dlName = rec.podcastDownloadName || `Podcast_${rec.codigo}_FET.mp3`;
+
+  wrap.innerHTML = `
+    <div class="studio-shell">
+      <section class="booth-card" id="booth-card">
+        <div class="booth-stage" id="booth-stage" role="button" tabindex="0" aria-label="Reproducir o pausar el podcast">
+          <video
+            id="host-video"
+            class="host-video"
+            src="${rec.podcastVideo}"
+            playsinline
+            preload="metadata"
+          ></video>
+
+          <div class="booth-overlay-top">
+            <div class="on-air-badge" id="on-air-badge" aria-live="polite">
+              <span class="on-air-dot"></span>
+              <span id="on-air-text">EN PAUSA</span>
+            </div>
+          </div>
+
+          <div class="booth-center-play" id="booth-center-play" aria-hidden="true">
+            <span class="center-play-circle">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+            </span>
+          </div>
+
+          <div class="booth-overlay-bottom">
+            <div class="booth-eq" id="booth-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button type="button" id="btn-video-fs" class="video-fs-btn" title="Pantalla completa del video" aria-label="Pantalla completa del video">
+              <svg id="fs-icon-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+              </svg>
+              <svg id="fs-icon-exit" class="is-hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="video-progress-hit" id="video-progress" role="slider" tabindex="0" aria-label="Progreso del podcast" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="video-progress-tooltip" id="video-progress-tooltip">00:00 / 00:00</div>
+            <div class="video-progress-track">
+              <div class="video-progress-fill" id="video-progress-fill">
+                <span class="video-progress-knob" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-console">
+          <div class="collapsible-bar" id="volume-drawer" aria-hidden="true">
+            <div class="volume-drawer-inner">
+              <button type="button" id="btn-mute" class="mini-mute-btn" title="Silenciar / Activar audio" aria-label="Silenciar">
+                <svg id="mute-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                <svg id="mute-icon-off" class="is-hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <line x1="23" y1="9" x2="17" y2="15"/>
+                  <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+              </button>
+              <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Control de volumen" />
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <button type="button" id="btn-back-10" class="sym-btn" title="Retroceder 10 segundos" aria-label="Retroceder 10 segundos">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+                <text x="12" y="15.2" text-anchor="middle" font-size="6.8" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">10</text>
+              </svg>
+            </button>
+
+            <button type="button" id="btn-play-pause" class="sym-btn sym-btn-play" title="Reproducir / Pausar" aria-label="Reproducir o pausar">
+              <svg id="icon-play" class="icon-play-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/>
+              </svg>
+              <svg id="icon-pause" class="is-hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+              </svg>
+            </button>
+
+            <button type="button" id="btn-fwd-10" class="sym-btn" title="Adelantar 10 segundos" aria-label="Adelantar 10 segundos">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
+                <path d="M21 3v5h-5"/>
+                <text x="12" y="15.2" text-anchor="middle" font-size="6.8" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">10</text>
+              </svg>
+            </button>
+
+            <span class="controls-divider" aria-hidden="true"></span>
+
+            <button type="button" id="btn-speed" class="sym-btn sym-btn-rate" title="Cambiar velocidad de reproducción" aria-label="Velocidad de reproducción">
+              1×
+            </button>
+
+            <button type="button" id="btn-toggle-volume" class="sym-btn" aria-expanded="false" aria-controls="volume-drawer" title="Mostrar u ocultar volumen" aria-label="Volumen">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="downloads-bottom" aria-label="Descarga del episodio">
+        <a class="dl-btn dl-btn-audio" href="${rec.audio}" download="${dlName}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Descargar solo audio (.mp3)</span>
+        </a>
+      </section>
+
+      <div class="studio-extra">
+        <div class="caja-inst" style="margin:0 0 8px">
+          <h4>Pregunta guía para reflexionar</h4>
+          <p style="margin:0">${rec.audioPregunta}</p>
+        </div>
+        <p class="studio-note">${rec.audioNota}</p>
+      </div>
+    </div>
+  `;
+
+  container.appendChild(wrap);
+
+  const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
+  const st = { speedIdx: 0, volumeOpen: false, draggingProgress: false };
+
+  const boothCard = wrap.querySelector("#booth-card");
+  const boothStage = wrap.querySelector("#booth-stage");
+  const media = wrap.querySelector("#host-video");
+  const onAirText = wrap.querySelector("#on-air-text");
+  const videoProgress = wrap.querySelector("#video-progress");
+  const videoProgressFill = wrap.querySelector("#video-progress-fill");
+  const videoProgressTooltip = wrap.querySelector("#video-progress-tooltip");
+  const volumeDrawer = wrap.querySelector("#volume-drawer");
+  const btnToggleVolume = wrap.querySelector("#btn-toggle-volume");
+  const btnPlayPause = wrap.querySelector("#btn-play-pause");
+  const iconPlay = wrap.querySelector("#icon-play");
+  const iconPause = wrap.querySelector("#icon-pause");
+  const btnBack10 = wrap.querySelector("#btn-back-10");
+  const btnFwd10 = wrap.querySelector("#btn-fwd-10");
+  const btnSpeed = wrap.querySelector("#btn-speed");
+  const btnMute = wrap.querySelector("#btn-mute");
+  const muteIconOn = wrap.querySelector("#mute-icon-on");
+  const muteIconOff = wrap.querySelector("#mute-icon-off");
+  const volumeSlider = wrap.querySelector("#volume-slider");
+  const btnVideoFs = wrap.querySelector("#btn-video-fs");
+  const fsIconEnter = wrap.querySelector("#fs-icon-enter");
+  const fsIconExit = wrap.querySelector("#fs-icon-exit");
+
+  function getDuration() {
+    return media.duration && isFinite(media.duration) ? media.duration : 0;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function setPlayingUI(isPlaying) {
+    boothCard.classList.toggle("is-playing", isPlaying);
+    onAirText.textContent = isPlaying ? "AL AIRE" : "EN PAUSA";
+    iconPlay.classList.toggle("is-hidden", isPlaying);
+    iconPause.classList.toggle("is-hidden", !isPlaying);
+  }
+
+  function togglePlay() {
+    if (media.paused) {
+      const p = media.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } else {
+      media.pause();
+    }
+  }
+
+  function syncAtTime(t) {
+    const dur = getDuration();
+    const pct = dur > 0 ? Math.min(100, Math.max(0, (t / dur) * 100)) : 0;
+    videoProgressFill.style.width = pct.toFixed(3) + "%";
+    videoProgress.setAttribute("aria-valuemax", String(Math.floor(dur)));
+    videoProgress.setAttribute("aria-valuenow", String(Math.floor(t)));
+  }
+
+  function seekTo(seconds) {
+    const maxDur = getDuration();
+    if (!maxDur) return;
+    const target = Math.max(0, Math.min(maxDur, seconds));
+    media.currentTime = target;
+    syncAtTime(target);
+  }
+
+  function ratioFromClientX(clientX) {
+    const rect = videoProgress.getBoundingClientRect();
+    if (!rect.width) return 0;
+    return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  }
+
+  function updateTooltipAt(clientX) {
+    const ratio = ratioFromClientX(clientX);
+    const dur = getDuration();
+    const previewSec = ratio * dur;
+    const rect = videoProgress.getBoundingClientRect();
+    const clampedPx = Math.min(rect.width - 48, Math.max(48, ratio * rect.width));
+    videoProgressTooltip.style.left = clampedPx + "px";
+    videoProgressTooltip.textContent = formatTime(previewSec) + " / " + formatTime(dur);
+    return previewSec;
+  }
+
+  function updateMuteIcons() {
+    const muted = media.muted || media.volume === 0;
+    muteIconOn.classList.toggle("is-hidden", muted);
+    muteIconOff.classList.toggle("is-hidden", !muted);
+  }
+
+  function toggleVolumeDrawer() {
+    st.volumeOpen = !st.volumeOpen;
+    volumeDrawer.classList.toggle("is-open", st.volumeOpen);
+    volumeDrawer.setAttribute("aria-hidden", st.volumeOpen ? "false" : "true");
+    btnToggleVolume.classList.toggle("is-active", st.volumeOpen);
+    btnToggleVolume.setAttribute("aria-expanded", st.volumeOpen ? "true" : "false");
+  }
+
+  media.addEventListener("loadedmetadata", () => {
+    syncAtTime(media.currentTime || 0);
+    videoProgressTooltip.textContent = "00:00 / " + formatTime(getDuration());
+  });
+  media.addEventListener("play", () => setPlayingUI(true));
+  media.addEventListener("pause", () => setPlayingUI(false));
+  media.addEventListener("ended", () => setPlayingUI(false));
+  media.addEventListener("timeupdate", () => {
+    if (!st.draggingProgress) syncAtTime(media.currentTime);
+  });
+
+  boothStage.addEventListener("click", ev => {
+    if (ev.target.closest("#btn-video-fs") || ev.target.closest("#video-progress")) return;
+    togglePlay();
+  });
+
+  boothStage.addEventListener("keydown", ev => {
+    if (ev.target.closest("#video-progress")) return;
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      togglePlay();
+    }
+  });
+
+  videoProgress.addEventListener("click", ev => ev.stopPropagation());
+  videoProgress.addEventListener("pointermove", ev => {
+    const targetSec = updateTooltipAt(ev.clientX);
+    if (st.draggingProgress) seekTo(targetSec);
+  });
+  videoProgress.addEventListener("pointerdown", ev => {
+    ev.stopPropagation();
+    st.draggingProgress = true;
+    videoProgress.classList.add("is-dragging");
+    if (videoProgress.setPointerCapture) videoProgress.setPointerCapture(ev.pointerId);
+    seekTo(updateTooltipAt(ev.clientX));
+  });
+  videoProgress.addEventListener("pointerup", ev => {
+    if (!st.draggingProgress) return;
+    ev.stopPropagation();
+    st.draggingProgress = false;
+    videoProgress.classList.remove("is-dragging");
+  });
+  videoProgress.addEventListener("pointercancel", () => {
+    st.draggingProgress = false;
+    videoProgress.classList.remove("is-dragging");
+  });
+  videoProgress.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowLeft") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      seekTo((media.currentTime || 0) - 5);
+    } else if (ev.key === "ArrowRight") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      seekTo((media.currentTime || 0) + 5);
+    }
+  });
+
+  btnPlayPause.addEventListener("click", togglePlay);
+  btnBack10.addEventListener("click", () => seekTo((media.currentTime || 0) - 10));
+  btnFwd10.addEventListener("click", () => seekTo((media.currentTime || 0) + 10));
+
+  btnSpeed.addEventListener("click", () => {
+    st.speedIdx = (st.speedIdx + 1) % SPEEDS.length;
+    const rate = SPEEDS[st.speedIdx];
+    media.playbackRate = rate;
+    btnSpeed.textContent = rate + "×";
+  });
+
+  btnToggleVolume.addEventListener("click", toggleVolumeDrawer);
+
+  volumeSlider.addEventListener("input", () => {
+    const v = parseFloat(volumeSlider.value);
+    media.volume = v;
+    media.muted = v === 0;
+    updateMuteIcons();
+  });
+
+  btnMute.addEventListener("click", () => {
+    media.muted = !media.muted;
+    updateMuteIcons();
+  });
+
+  btnVideoFs.addEventListener("click", ev => {
+    ev.stopPropagation();
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl !== boothStage) {
+      if (boothStage.requestFullscreen) {
+        boothStage.requestFullscreen().catch(() => {});
+      } else if (boothStage.webkitRequestFullscreen) {
+        boothStage.webkitRequestFullscreen();
+      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  });
+
+  function onFsChange() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    const isFs = fsEl === boothStage;
+    fsIconEnter.classList.toggle("is-hidden", isFs);
+    fsIconExit.classList.toggle("is-hidden", !isFs);
+  }
+
+  function onKeyDown(ev) {
+    if (!document.body.contains(boothCard)) return;
+    const tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (ev.code === "Space") {
+      if (tag === "BUTTON" || tag === "A") return;
+      ev.preventDefault();
+      togglePlay();
+    } else if (ev.key === "ArrowLeft") {
+      ev.preventDefault();
+      seekTo((media.currentTime || 0) - 10);
+    } else if (ev.key === "ArrowRight") {
+      ev.preventDefault();
+      seekTo((media.currentTime || 0) + 10);
+    }
+  }
+
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
+  document.addEventListener("keydown", onKeyDown);
+
+  cleanupPodcastStudio = () => {
+    media.pause();
+    document.removeEventListener("fullscreenchange", onFsChange);
+    document.removeEventListener("webkitfullscreenchange", onFsChange);
+    document.removeEventListener("keydown", onKeyDown);
+  };
 }
 
 // =========================================================
