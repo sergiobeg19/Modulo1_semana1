@@ -411,11 +411,54 @@ button { font-family: inherit; cursor: pointer; }
   font-size: .84rem;
   padding: .4rem .85rem;
   border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all .15s ease;
+}
+.subtab-btn:hover {
+  background: var(--lima-suave);
+  border-color: var(--lima);
+}
+.subtab-btn.pendiente {
+  border-color: var(--lima);
+  background: var(--lima-suave);
+  color: var(--verde);
 }
 .subtab-btn.activo {
   background: var(--verde);
   color: var(--blanco);
   border-color: var(--verde);
+}
+.subtab-paso {
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--gris-fondo);
+  color: var(--verde-osc);
+  border: 1px solid var(--borde);
+}
+.subtab-btn.activo .subtab-paso {
+  background: rgba(255, 255, 255, .18);
+  color: var(--blanco);
+  border-color: rgba(255, 255, 255, .32);
+}
+.subtab-badge {
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--amarillo);
+  color: var(--oscuro);
+}
+.subtab-badge.visto {
+  background: #E3F4E7;
+  color: var(--verde-osc);
+}
+.subtab-btn.activo .subtab-badge.visto {
+  background: var(--lima);
+  color: var(--oscuro);
 }
 
 .visor-body {
@@ -1534,9 +1577,15 @@ const PREGUNTAS_U1 = [
 // ESTADO Y PERSISTENCIA
 // =========================================================
 const STORAGE_KEY = "fet_u1_progreso_v3";
+const STORAGE_PODCAST_KEY = "fet_u1_podcasts_vistos_v1";
 let completados = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let podcastsVistos = new Set(JSON.parse(localStorage.getItem(STORAGE_PODCAST_KEY) || "[]"));
 let recursoActualId = "r-12";
 let subtabActual = "pdf";
+
+function guardarPodcastsVistos() {
+  localStorage.setItem(STORAGE_PODCAST_KEY, JSON.stringify([...podcastsVistos]));
+}
 
 function guardarProgreso() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...completados]));
@@ -1659,13 +1708,23 @@ function seleccionarRecurso(id, subtabPreferida = null) {
     ctrl.appendChild(a2);
   }
 
+  if (rec.modo === "lectura-audio" && subtabActual === "audio" && !podcastsVistos.has(rec.id)) {
+    podcastsVistos.add(rec.id);
+    guardarPodcastsVistos();
+  }
+
   const subtabs = document.getElementById("v-subtabs");
   if (rec.modo === "lectura-audio") {
     subtabs.style.display = "flex";
     const podcastTabLabel = rec.podcastVideo ? "Podcast de repaso (Video y audio)" : "Podcast de repaso (Audio MP3)";
+    const yaVioPodcast = podcastsVistos.has(rec.id);
+    const badgePodcast = yaVioPodcast
+      ? '<span class="subtab-badge visto">✓ Abierto</span>'
+      : '<span class="subtab-badge">Pendiente</span>';
+    const clasePendiente = !yaVioPodcast && subtabActual !== "audio" ? " pendiente" : "";
     subtabs.innerHTML = `
-      <button class="subtab-btn ${subtabActual === "pdf" ? "activo" : ""}" data-st="pdf">Lectura guía (PDF)</button>
-      <button class="subtab-btn ${subtabActual === "audio" ? "activo" : ""}" data-st="audio">${podcastTabLabel}</button>
+      <button type="button" class="subtab-btn ${subtabActual === "pdf" ? "activo" : ""}" data-st="pdf"><span class="subtab-paso">Paso 1</span><span>Lectura guía (PDF)</span></button>
+      <button type="button" class="subtab-btn ${subtabActual === "audio" ? "activo" : ""}${clasePendiente}" data-st="audio"><span class="subtab-paso">Paso 2</span><span>${podcastTabLabel}</span>${badgePodcast}</button>
     `;
     subtabs.querySelectorAll(".subtab-btn").forEach(b => {
       b.addEventListener("click", () => seleccionarRecurso(rec.id, b.dataset.st));
@@ -1736,8 +1795,26 @@ function seleccionarRecurso(id, subtabPreferida = null) {
   }
 
   const idx = RECURSOS.findIndex(r => r.id === id);
-  document.getElementById("btn-prev").disabled = idx <= 0;
-  document.getElementById("btn-next").disabled = idx >= RECURSOS.length - 1;
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const esLecturaConPodcast = rec.modo === "lectura-audio";
+
+  if (esLecturaConPodcast && subtabActual === "pdf") {
+    btnPrev.textContent = "← Recurso anterior";
+    btnPrev.disabled = idx <= 0;
+    btnNext.textContent = "Continuar al Podcast de repaso →";
+    btnNext.disabled = false;
+  } else if (esLecturaConPodcast && subtabActual === "audio") {
+    btnPrev.textContent = "← Volver a la Lectura guía (PDF)";
+    btnPrev.disabled = false;
+    btnNext.textContent = "Siguiente recurso →";
+    btnNext.disabled = idx >= RECURSOS.length - 1;
+  } else {
+    btnPrev.textContent = "← Recurso anterior";
+    btnPrev.disabled = idx <= 0;
+    btnNext.textContent = "Siguiente recurso →";
+    btnNext.disabled = idx >= RECURSOS.length - 1;
+  }
 
   document.getElementById("chk-actual").checked = completados.has(recursoActualId);
   renderPasosDias();
@@ -2299,11 +2376,23 @@ document.addEventListener("keydown", e => {
 });
 
 document.getElementById("btn-prev").addEventListener("click", () => {
+  const rec = RECURSOS.find(r => r.id === recursoActualId);
+  if (rec && rec.modo === "lectura-audio" && subtabActual === "audio") {
+    seleccionarRecurso(rec.id, "pdf");
+    document.getElementById("visor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const idx = RECURSOS.findIndex(r => r.id === recursoActualId);
   if (idx > 0) seleccionarRecurso(RECURSOS[idx - 1].id);
 });
 
 document.getElementById("btn-next").addEventListener("click", () => {
+  const rec = RECURSOS.find(r => r.id === recursoActualId);
+  if (rec && rec.modo === "lectura-audio" && subtabActual === "pdf") {
+    seleccionarRecurso(rec.id, "audio");
+    document.getElementById("visor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const idx = RECURSOS.findIndex(r => r.id === recursoActualId);
   if (idx < RECURSOS.length - 1) seleccionarRecurso(RECURSOS[idx + 1].id);
 });
