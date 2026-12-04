@@ -1202,15 +1202,6 @@ function seleccionarRecurso(id, subtabPreferida = null) {
   btnFs.addEventListener("click", alternarPantallaCompleta);
   ctrl.appendChild(btnFs);
 
-  if (rec.archivo) {
-    const a = document.createElement("a");
-    a.className = "btn btn-prim";
-    a.href = rec.archivo;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = "Abrir archivo en pestaña nueva ↗";
-    ctrl.appendChild(a);
-  }
   if (rec.audio) {
     const a2 = document.createElement("a");
     a2.className = "btn";
