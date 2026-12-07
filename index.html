@@ -132,19 +132,13 @@ button { font-family: inherit; cursor: pointer; }
   margin: 0;
 }
 
-/* 2. Barra horizontal fija de avance y navegación por días */
+/* 2. Barra de avance y navegación por días DENTRO del visualizador */
 .barra-avance {
   background: var(--blanco);
   border-bottom: 1px solid var(--borde);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  box-shadow: 0 2px 8px rgba(27, 76, 36, 0.06);
 }
 .barra-avance-in {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 10px 24px;
+  padding: 11px 22px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -219,62 +213,11 @@ button { font-family: inherit; cursor: pointer; }
   border-color: var(--verde-medio);
 }
 
-/* 3. Contenedor principal limpio (sin menú lateral) */
+/* 3. Contenedor principal limpio */
 .app-wrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 20px 24px 36px;
-}
-
-/* Barra horizontal de actividades del día seleccionado */
-.dia-recursos-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.rec-pill {
-  border: 1px solid var(--borde);
-  background: var(--blanco);
-  color: var(--texto);
-  font-size: .83rem;
-  font-weight: 700;
-  padding: .42rem .85rem;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition: all .15s ease;
-}
-.rec-pill:hover {
-  background: var(--lima-suave);
-  border-color: var(--lima);
-  color: var(--verde);
-}
-.rec-pill.activo {
-  background: var(--verde);
-  color: var(--blanco);
-  border-color: var(--verde);
-  box-shadow: 0 2px 8px rgba(27, 76, 36, 0.18);
-}
-.rec-pill .pill-cod {
-  font-size: .74rem;
-  background: var(--lima);
-  color: var(--oscuro);
-  padding: 1px 6px;
-  border-radius: 4px;
-}
-.rec-pill.activo .pill-cod {
-  background: var(--amarillo);
-  color: var(--oscuro);
-}
-.rec-pill .pill-ok {
-  color: var(--verde-medio);
-  font-weight: 700;
-}
-.rec-pill.activo .pill-ok {
-  color: var(--amarillo);
+  padding: 18px 24px 36px;
 }
 
 /* Panel visor principal */
@@ -313,55 +256,22 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .visor-head {
-  padding: 16px 22px;
+  padding: 14px 22px;
   border-bottom: 1px solid var(--borde);
   background: linear-gradient(180deg, #FFFFFF 0%, var(--lima-suave) 100%);
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
-.visor-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-.tag-dia {
-  background: var(--verde);
-  color: var(--blanco);
-  font-size: .75rem;
-  font-weight: 700;
-  padding: .18rem .6rem;
-  border-radius: 4px;
-}
-.tag-fase {
-  background: var(--lima-clara);
-  color: var(--verde-osc);
-  border: 1px solid var(--lima);
-  font-size: .75rem;
-  font-weight: 700;
-  padding: .16rem .6rem;
-  border-radius: 4px;
-}
-.tag-tipo {
-  background: var(--gris-fondo);
-  color: var(--texto);
-  border: 1px solid var(--borde);
-  font-size: .75rem;
-  font-weight: 700;
-  padding: .16rem .6rem;
-  border-radius: 999px;
-}
 .visor-head h2 {
-  font-size: 1.32rem;
+  font-size: 1.24rem;
   color: var(--verde);
-  margin: 0 0 4px;
+  margin: 0 0 3px;
 }
 .visor-desc {
-  font-size: .91rem;
+  font-size: .89rem;
   color: var(--texto);
   margin: 0;
   max-width: 820px;
@@ -394,71 +304,577 @@ button { font-family: inherit; cursor: pointer; }
 }
 .btn-prim:hover { background: var(--verde); border-color: var(--verde); color: var(--blanco); }
 
-.visor-subtabs {
+/* Primera hoja: Mapa visual de 7 días (recreado en HTML/CSS) */
+.ruta-wrap {
+  padding: 26px 22px 30px;
   display: flex;
-  gap: 8px;
-  padding: 10px 22px;
-  background: var(--gris-fondo);
-  border-bottom: 1px solid var(--borde);
-  flex-wrap: wrap;
-  align-items: center;
-}
-.subtab-btn {
-  border: 1px solid var(--borde);
+  flex-direction: column;
+  gap: 20px;
   background: var(--blanco);
-  color: var(--verde-osc);
+  flex: 1;
+}
+.ruta-intro {
+  background: var(--lima-suave);
+  border-left: 5px solid var(--lima);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  font-size: .92rem;
+  color: var(--texto);
+}
+.ruta-intro strong { color: var(--verde); }
+.ruta-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 11px;
+  align-items: stretch;
+}
+.ruta-dia-item {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  transition: transform .18s ease, filter .18s ease;
+}
+button.ruta-dia-item {
+  cursor: pointer;
+}
+button.ruta-dia-item:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 8px 14px rgba(27, 76, 36, 0.16));
+}
+button.ruta-dia-item:focus-visible {
+  outline: 3px solid var(--verde-osc);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+.ruta-dia-item.sin-vinculo {
+  cursor: default;
+}
+.ruta-dia-shell {
+  width: 100%;
+  min-height: 295px;
+  background: #42474D;
+  padding: 2.5px;
+  border-radius: 16px 16px 4px 4px;
+  clip-path: polygon(0 0, 100% 0, 100% 89%, 50% 100%, 0 89%);
+  display: flex;
+  transition: background-color .18s ease;
+}
+button.ruta-dia-item:hover .ruta-dia-shell {
+  background: var(--verde);
+}
+.ruta-dia-item.dia-hecho .ruta-dia-shell {
+  background: var(--verde-osc);
+}
+.ruta-dia-in {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 13px 13px 2px 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 89%, 50% 100%, 0 89%);
+  padding: 7px 7px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ruta-dia-pill {
+  border: 2px solid #42474D;
+  border-radius: 10px;
+  padding: 7px 6px;
+  text-align: center;
   font-weight: 700;
-  font-size: .84rem;
-  padding: .4rem .85rem;
-  border-radius: 6px;
+  font-size: .86rem;
+  color: #1F2421;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.ruta-dia-pill.c-d1 { background: #FCEB9B; }
+.ruta-dia-pill.c-d2 { background: #CCF0FD; }
+.ruta-dia-pill.c-d3 { background: #FBCACA; }
+.ruta-dia-pill.c-d4 { background: #FFF275; }
+.ruta-dia-pill.c-d5 { background: #C8F29B; }
+.ruta-dia-pill.c-d6 { background: #FFD199; }
+.ruta-dia-pill.c-d7 { background: #F4CBF8; }
+.ruta-dia-ok {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--verde-osc);
+  color: #FFFFFF;
+  font-size: .72rem;
+  flex-shrink: 0;
+}
+.ruta-dia-tit {
+  font-size: .85rem;
+  font-weight: 700;
+  color: #1F2421;
+  line-height: 1.25;
+  padding: 0 4px;
+}
+.ruta-dia-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
   gap: 7px;
-  transition: all .15s ease;
+  font-size: .79rem;
+  line-height: 1.32;
+  color: #3D4347;
 }
-.subtab-btn:hover {
-  background: var(--lima-suave);
-  border-color: var(--lima);
+.ruta-dia-lista li {
+  position: relative;
+  padding-left: 14px;
 }
-.subtab-btn.pendiente {
-  border-color: var(--lima);
+.ruta-dia-lista li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  color: var(--verde-medio);
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+.ruta-dia-pie {
+  margin-top: auto;
+  padding: 4px 4px 0;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--verde-osc);
+  text-align: center;
+}
+.ruta-dia-item.sin-vinculo .ruta-dia-pie {
+  color: #7A8288;
+  font-weight: 600;
+}
+.ruta-cta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.ruta-leyenda {
+  font-size: .84rem;
+  color: var(--texto);
+  margin: 0;
+}
+@media (max-width: 1080px) {
+  .ruta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .ruta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ruta-dia-shell { min-height: 255px; }
+}
+@media (max-width: 440px) {
+  .ruta-grid { grid-template-columns: 1fr; }
+  .ruta-dia-shell { min-height: 0; clip-path: none; border-radius: 14px; }
+  .ruta-dia-in { clip-path: none; border-radius: 11px; padding: 10px 12px 14px; }
+}
+
+/* Pantalla previa de Instrucción · Hoja de papel con cartel sobre tapiz verde FET */
+.papel-tapiz {
+  background-color: #dcefe3;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><circle cx='12' cy='12' r='2.2' fill='%23c7e3d2'/><circle cx='36' cy='36' r='2.2' fill='%23c7e3d2'/><path d='M36 8 q4 4 0 8 q-4 -4 0 -8z' fill='%23cfe8d9'/><path d='M12 32 q4 4 0 8 q-4 -4 0 -8z' fill='%23cfe8d9'/></svg>");
+  padding: 40px 44px 44px;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+}
+.papel-stack {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+}
+.papel-capa-1 {
+  position: absolute;
+  inset: 0;
+  background: #c3dfcd;
+  transform: rotate(2.2deg);
+  border-radius: 3px;
+}
+.papel-capa-2 {
+  position: absolute;
+  inset: 0;
+  background: #efe6cc;
+  transform: rotate(-1.1deg);
+  border-radius: 3px;
+}
+.papel-hoja {
+  position: relative;
+  background: #fffdf5;
+  border: 1px solid #e2d9bf;
+  border-radius: 3px;
+  padding: 44px 44px 40px;
+  transform: rotate(0.4deg);
+  box-shadow: 0 6px 22px rgba(15, 90, 58, 0.08);
+}
+.papel-cinta {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  margin-left: -50px;
+  width: 100px;
+  height: 28px;
+  background: #9fd3b2;
+  opacity: .92;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.papel-doblez-1 {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 34px 34px;
+  border-color: transparent transparent #c3dfcd transparent;
+  pointer-events: none;
+}
+.papel-doblez-2 {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 34px 34px 0 0;
+  border-color: #e6dcc0 #dcefe3 transparent transparent;
+  pointer-events: none;
+}
+.papel-sello {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  width: 78px;
+  height: 78px;
+  border: 2px dashed #2f7a54;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(12deg);
+  color: #1f5d3d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 10px;
+  pointer-events: none;
+}
+.papel-cartel {
+  position: relative;
+  margin: 0 0 26px -56px;
+  max-width: calc(100% - 46px);
+}
+.papel-cartel-in {
+  display: inline-block;
+  max-width: 100%;
+  background: #0f5a3a;
+  color: #ffffff;
+  padding: 12px 42px 14px 24px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+}
+.papel-cartel-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: #bfe8cf;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.papel-cartel-meta svg {
+  flex-shrink: 0;
+}
+.papel-cartel-tit {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+}
+.papel-cartel-pliegue {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 12px;
+  height: 10px;
+  background: #07351f;
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+.papel-etiqueta {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f6b47;
+  letter-spacing: 0.04em;
+}
+.papel-parrafo {
+  margin: 0 0 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #24332b;
+}
+.papel-hl {
+  background: #d4efc2;
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+.papel-nota {
+  font-family: var(--cuerpo);
+  font-size: 13px;
+  color: #5b6b62;
+}
+.papel-extra {
+  margin: -10px 0 24px;
+  padding: 12px 16px;
+  background: #f3f9ee;
+  border-left: 3px solid #7fbf9a;
+  border-radius: 0 6px 6px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #24332b;
+}
+.papel-extra strong {
+  font-family: var(--titulos);
+  font-size: 12px;
+  color: #1f6b47;
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: .03em;
+}
+.papel-ruta {
+  position: relative;
+  margin: 0 0 28px;
+  padding-left: 44px;
+}
+.papel-ruta-linea {
+  position: absolute;
+  left: 13px;
+  top: 26px;
+  bottom: 26px;
+  border-left: 2px dotted #7fbf9a;
+}
+.papel-ruta-paso {
+  position: relative;
+  margin: 0 0 18px;
+}
+.papel-ruta-paso:last-child {
+  margin-bottom: 0;
+}
+.papel-ruta-num {
+  position: absolute;
+  left: -44px;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.papel-ruta-txt {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #24332b;
+}
+.papel-ruta-txt strong {
+  color: #1c2b23;
+  font-weight: 700;
+}
+.papel-ruta-sub {
+  color: #55655c;
+  display: block;
+}
+.papel-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.papel-btn-prim {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f5a3a;
+  color: #ffffff;
+  border: 0;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.papel-btn-prim:hover {
+  background: #0b462c;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.papel-link-sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  color: #0f5a3a;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #7fbf9a;
+  text-underline-offset: 5px;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.papel-link-sec:hover {
+  color: #083924;
+  text-decoration-color: #0f5a3a;
+}
+.btn-lg {
+  font-size: .92rem;
+  padding: .62rem 1.2rem;
+  border-radius: 8px;
+}
+
+/* Paneles de Entorno (1.9) y Laboratorio (1.10) */
+.lab-wrap {
+  padding: 24px 26px 32px;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lab-panel {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--verde);
+  border-radius: var(--radio);
+  padding: 20px 22px;
+  box-shadow: var(--sombra);
+}
+.lab-panel h3 {
+  color: var(--verde);
+  font-size: 1.12rem;
+  margin: 0 0 8px;
+}
+.lab-dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.lab-dl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--gris-fondo);
+  text-decoration: none;
+  color: var(--oscuro);
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.lab-dl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--verde-medio);
   background: var(--lima-suave);
+  box-shadow: 0 6px 16px rgba(27, 76, 36, 0.1);
+}
+.lab-dl-card.colab {
+  background: #FFFBEB;
+  border-color: #F0CF7B;
+}
+.lab-dl-card.colab:hover {
+  background: #FEF3C7;
+  border-color: #D97706;
+}
+.lab-dl-tag {
+  display: inline-block;
+  width: max-content;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #FFFFFF;
+}
+.lab-dl-card.colab .lab-dl-tag {
+  background: #B45309;
+}
+.lab-dl-tit {
+  font-size: .95rem;
+  font-weight: 700;
   color: var(--verde);
 }
-.subtab-btn.activo {
-  background: var(--verde);
-  color: var(--blanco);
-  border-color: var(--verde);
+.lab-dl-card.colab .lab-dl-tit {
+  color: #92400E;
 }
-.subtab-paso {
-  font-size: .72rem;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--gris-fondo);
-  color: var(--verde-osc);
+.lab-dl-sub {
+  font-size: .82rem;
+  color: var(--texto);
+  line-height: 1.4;
+}
+.lab-exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.lab-exp-card {
   border: 1px solid var(--borde);
+  border-left: 4px solid var(--lima);
+  border-radius: 6px;
+  padding: 11px 14px;
+  background: #FAFAFA;
+  font-size: .86rem;
 }
-.subtab-btn.activo .subtab-paso {
-  background: rgba(255, 255, 255, .18);
-  color: var(--blanco);
-  border-color: rgba(255, 255, 255, .32);
-}
-.subtab-badge {
-  font-size: .72rem;
-  font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--amarillo);
-  color: var(--oscuro);
-}
-.subtab-badge.visto {
-  background: #E3F4E7;
+.lab-exp-card strong {
+  display: block;
   color: var(--verde-osc);
+  margin-bottom: 3px;
 }
-.subtab-btn.activo .subtab-badge.visto {
-  background: var(--lima);
-  color: var(--oscuro);
+@media (max-width: 680px) {
+  .lab-wrap { padding: 16px 14px 24px; }
+  .lab-exp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .papel-tapiz { padding: 24px 16px 28px; }
+  .papel-hoja { padding: 34px 22px 30px; transform: none; }
+  .papel-capa-1, .papel-capa-2 { display: none; }
+  .papel-sello { display: none; }
+  .papel-cartel { margin: 0 0 22px -28px; max-width: calc(100% + 28px); }
+  .papel-cartel-in { padding: 10px 30px 12px 18px; }
+  .papel-cartel-tit { font-size: 18px; }
 }
 
 .visor-body {
@@ -1075,6 +1491,15 @@ button { font-family: inherit; cursor: pointer; }
 }
 .quiz-q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .quiz-q-num { font-weight: 700; color: var(--verde); font-size: .85rem; text-transform: uppercase; }
+.tag-tipo {
+  background: var(--gris-fondo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .16rem .6rem;
+  border-radius: 999px;
+}
 .quiz-q-enun { font-weight: 700; color: var(--oscuro); margin-bottom: 10px; }
 .quiz-opts { display: grid; gap: 7px; }
 .quiz-opt {
@@ -1174,47 +1599,38 @@ footer a { color: var(--amarillo); }
   </div>
 </header>
 
-<!-- Barra horizontal fija de avance y días -->
-<nav class="barra-avance" aria-label="Barra de avance de la Unidad 1">
-  <div class="barra-avance-in">
-    <div class="avance-centro">
-      <div class="avance-info">
-        <span class="avance-titulo">Avance de la Unidad 1</span>
-        <span class="avance-cifras" id="txt-progreso">0 / 14 actividades (0 %)</span>
-      </div>
-      <div class="avance-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="aria-progreso">
-        <div class="avance-fill" id="barra-progreso"></div>
-      </div>
-    </div>
-    <div class="avance-pasos" id="pasos-dias" aria-label="Navegación por día"></div>
-  </div>
-</nav>
-
 <main class="app-wrap">
-  <!-- Selector simple de recursos del día actual -->
-  <div class="dia-recursos-bar" id="dia-recursos-bar" aria-label="Recursos del día seleccionado"></div>
-
   <article class="visor-card" id="visor-card" aria-live="polite">
+    <!-- Barra de avance y días integrada dentro del visualizador -->
+    <nav class="barra-avance" aria-label="Barra de avance de la Unidad 1">
+      <div class="barra-avance-in">
+        <div class="avance-centro">
+          <div class="avance-info">
+            <span class="avance-titulo">Avance de la Unidad 1</span>
+            <span class="avance-cifras" id="txt-progreso">0 / 14 actividades (0 %)</span>
+          </div>
+          <div class="avance-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="aria-progreso">
+            <div class="avance-fill" id="barra-progreso"></div>
+          </div>
+        </div>
+        <div class="avance-pasos" id="pasos-dias" aria-label="Navegación por día"></div>
+      </div>
+    </nav>
+
     <div class="visor-head">
       <div>
-        <div class="visor-meta">
-          <span class="tag-dia" id="v-dia">Día 2</span>
-          <span class="tag-fase" id="v-fase">Inmersión conceptual</span>
-          <span class="tag-tipo" id="v-tipo">PDF + Audio MP3</span>
-        </div>
-        <h2 id="v-titulo">1.2 · Lectura y Podcast: Fundamentos de IA</h2>
+        <h2 id="v-titulo">Ruta de la Unidad 1 · Semana 1</h2>
         <p class="visor-desc" id="v-desc"></p>
       </div>
       <div class="visor-controles" id="v-controles"></div>
     </div>
-    <div class="visor-subtabs" id="v-subtabs" style="display:none"></div>
     <div class="visor-body" id="v-body"></div>
     <div class="visor-foot">
-      <button class="btn" id="btn-prev">← Recurso anterior</button>
-      <label style="display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--verde-osc);cursor:pointer">
+      <button type="button" class="btn" id="btn-prev">← Anterior</button>
+      <label id="lbl-check" style="display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--verde-osc);cursor:pointer">
         <input type="checkbox" id="chk-actual" class="item-check"> Marcar como revisado
       </label>
-      <button class="btn btn-prim" id="btn-next">Siguiente recurso →</button>
+      <button type="button" class="btn btn-prim" id="btn-next">Comenzar recorrido →</button>
     </div>
   </article>
 </main>
@@ -1235,6 +1651,89 @@ footer a { color: var(--amarillo); }
 // =========================================================
 // CONTENIDOS DE LA UNIDAD 1 (SIN LA GUÍA 1.1)
 // =========================================================
+const RUTA_SEMANA = [
+  {
+    diaId: null,
+    corto: "Día 1",
+    colorClase: "c-d1",
+    titulo: "Bienvenida e Inducción",
+    items: [
+      "Video y guía del módulo",
+      "Diagnóstico",
+      "Encuentro sincrónico"
+    ],
+    pie: "Inducción en Q10"
+  },
+  {
+    diaId: "dia2",
+    corto: "Día 2",
+    colorClase: "c-d2",
+    titulo: "Fundamentos de IA",
+    items: [
+      "Lectura: fundamentos IA",
+      "Aprendizaje supervisado y no supervisado",
+      "Preparar tu entorno"
+    ],
+    pie: "Ir al Día 2 →"
+  },
+  {
+    diaId: "dia3",
+    corto: "Día 3",
+    colorClase: "c-d3",
+    titulo: "Ciberseguridad para sistemas IA",
+    items: [
+      "Ciberseguridad en la IA (NIST CSF 2.0)",
+      "Tríada CIA y Zero Trust"
+    ],
+    pie: "Ir al Día 3 →"
+  },
+  {
+    diaId: "dia4",
+    corto: "Día 4",
+    colorClase: "c-d4",
+    titulo: "Límites y marco normativo",
+    items: [
+      "Marco normativo y ético",
+      "Videos de sesgos, concept drift e IA explicable"
+    ],
+    pie: "Ir al Día 4 →"
+  },
+  {
+    diaId: "dia5",
+    corto: "Día 5",
+    colorClase: "c-d5",
+    titulo: "Laboratorio",
+    items: [
+      "Entrena y rompe un modelo",
+      "Analiza métricas y propiedades CIA"
+    ],
+    pie: "Ir al Día 5 →"
+  },
+  {
+    diaId: "dia6",
+    corto: "Día 6",
+    colorClase: "c-d6",
+    titulo: "Cierra el laboratorio y avanza la ficha",
+    items: [
+      "Bitácora de laboratorio",
+      "Ficha de análisis de un sistema de IA"
+    ],
+    pie: "Ir al Día 6 →"
+  },
+  {
+    diaId: "dia7",
+    corto: "Día 7",
+    colorClase: "c-d7",
+    titulo: "Entregas y socialización",
+    items: [
+      "Entrega de laboratorio <strong>15 %</strong>",
+      "Ficha de análisis <strong>25 %</strong>",
+      "Participación en foro"
+    ],
+    pie: "Ir al Día 7 →"
+  }
+];
+
 const DIAS = [
   { id: "dia2", corto: "Día 2", titulo: "Entorno y cómo aprende una máquina" },
   { id: "dia3", corto: "Día 3", titulo: "Ciberseguridad para sistemas de IA" },
@@ -1253,6 +1752,8 @@ const RECURSOS = [
     audio: "Unidad%201/U1_02_Podcast_Fundamentos_IA%20(1).mp3", audioNombre: "Unidad 1/U1_02_Podcast_Fundamentos_IA (1).mp3",
     audioPregunta: "Después de escuchar, ¿por qué un filtro con 95 % de exactitud puede ser un mal filtro, y qué métrica mirarías primero en tu organización?",
     audioNota: "Audio generado con inteligencia artificial a partir de la lectura 1.2 y revisado por el docente.",
+    instruccionTitulo: "1.2 Lectura: Fundamentos de IA",
+    instruccion: 'Lee la lectura guía 1. Al terminar debes poder <mark class="papel-hl">explicar con tus palabras cómo aprende un modelo</mark>, en qué se diferencia de un LLM o de un agente y por qué ningún modelo es infalible. Si prefieres escuchar, el audio de este ítem repasa la lectura. Después de escuchar, <mark class="papel-hl">¿por qué un filtro con 95 % de exactitud puede ser un mal filtro</mark>, y qué métrica mirarías primero en tu organización? <span class="papel-nota">Audio generado con inteligencia artificial a partir de la lectura 1.2 y revisado por el docente.</span>',
     modo: "lectura-audio",
     descripcion: "Lectura guía 1 («Fundamentos de IA: Del aprendizaje automático a la IA generativa y los agentes») acompañada de su podcast de repaso."
   },
@@ -1260,6 +1761,8 @@ const RECURSOS = [
     id: "r-16a", diaId: "dia2", diaTexto: "Día 2 · Entorno y cómo aprende una máquina",
     codigo: "1.6", fase: "Inmersión conceptual", titulo: "Videos de IA (Videos 1 al 4)",
     tipo: "4 videos integrados", disponible: true, modo: "videos",
+    instruccionTitulo: "1.6 Videos de la unidad · Bloque Día 2 (Videos 1 al 4)",
+    instruccion: 'Mira los videos en el orden propuesto. Antes de cada uno <mark class="papel-hl">lee su propósito y, al terminar, responde la pregunta guía</mark>: te servirá para la autoevaluación. <span class="papel-nota">Si el video de 3Blue1Brown se abre en inglés, en el reproductor elige Configuración → Pista de audio → Español.</span>',
     descripcion: "Videos del Día 2 (con la lectura 1.2): aprendizaje supervisado y no supervisado, IA generativa, LLM y matriz de confusión, prevalencia y umbral.",
     videos: [
       {
@@ -1305,13 +1808,17 @@ const RECURSOS = [
   {
     id: "r-19", diaId: "dia2", diaTexto: "Día 2 · Entorno y cómo aprende una máquina",
     codigo: "1.9", fase: "Práctica guiada", titulo: "Prepara tu entorno (Python / VS Code o Google Colab)",
-    tipo: "Guía y proyecto (Q10)", disponible: false,
-    descripcion: "Configuración anticipada del entorno con Python y uv en Visual Studio Code (o Plan B en Google Colab) para el laboratorio del Día 5.",
-    detallesQ10: [
-      "Ejecuta el notebook de prueba para verificar que el entorno funciona sin errores.",
-      "Plan B: Si tu equipo no permite instalar programas, usa Google Colaboratory en el navegador.",
-      "Importante: completarlo el Día 2 evita bloqueos el Día 5 durante el laboratorio 1.10."
-    ]
+    tipo: "Guía PDF + Proyecto ZIP + Video", disponible: true, modo: "entorno",
+    archivo: "Unidad%201/U1_09_Guia_Entorno_uv.pdf", archivoNombre: "Unidad 1/U1_09_Guia_Entorno_uv.pdf",
+    zipArchivo: "Unidad%201/U1_09_Proyecto_FIA.zip", zipNombre: "U1_09_Proyecto_FIA.zip",
+    videoApoyo: {
+      titulo: "Video de instalación del entorno (Python, VS Code y uv)",
+      ytId: "Juia8aw8Pd8",
+      url: "https://www.youtube.com/watch?v=Juia8aw8Pd8"
+    },
+    instruccionTitulo: "1.9 Prepara tu entorno",
+    instruccion: 'Prepara tu entorno con la guía paso a paso y su video de apoyo. <mark class="papel-hl">Si el notebook de prueba se ejecuta sin errores, estás listo.</mark> Si tu equipo no permite instalar programas, usa el plan B en Google Colab.',
+    descripcion: "Configuración anticipada del entorno con Python y uv en Visual Studio Code (o Plan B en Google Colab) para el laboratorio del Día 5."
   },
   {
     id: "r-13", diaId: "dia3", diaTexto: "Día 3 · Ciberseguridad para sistemas de IA",
@@ -1323,6 +1830,8 @@ const RECURSOS = [
     podcastDownloadName: "Podcast_1.3_Ciberseguridad_IA_FET.mp3",
     audioPregunta: "Después de escuchar, ¿qué activo de un sistema de IA te parece más difícil de proteger en tu organización y qué función del NIST CSF 2.0 lo atendería?",
     audioNota: "Video y audio generados con inteligencia artificial a partir de la lectura 1.3 y del NIST CSF 2.0 en español, revisados por el docente.",
+    instruccionTitulo: "1.3 Lectura: Ciberseguridad para sistemas de IA",
+    instruccion: 'Lee la lectura guía 2 y <mark class="papel-hl">relaciona cada propiedad de la tríada CIA con un riesgo concreto de un sistema de IA</mark>. Usarás esa relación en el laboratorio y en la ficha de análisis. Si prefieres escuchar, el audio de este ítem repasa la lectura. Después de escuchar, <mark class="papel-hl">¿qué activo de un sistema de IA te parece más difícil de proteger en tu organización</mark> y qué función del CSF 2.0 lo atendería? <span class="papel-nota">Audio generado con inteligencia artificial a partir de la lectura 1.3 y del NIST CSF 2.0 en español, revisado por el docente.</span>',
     modo: "lectura-audio",
     descripcion: "Lectura guía 2 («Fundamentos de ciberseguridad para sistemas de IA»): tríada CIA, amenaza/vulnerabilidad/riesgo, NIST CSF 2.0, ISO/IEC 27001, Zero Trust y Secure AI by Design."
   },
@@ -1330,6 +1839,8 @@ const RECURSOS = [
     id: "r-16b", diaId: "dia3", diaTexto: "Día 3 · Ciberseguridad para sistemas de IA",
     codigo: "1.6", fase: "Inmersión conceptual", titulo: "Videos de ciberseguridad (Videos 5 al 7)",
     tipo: "3 videos integrados", disponible: true, modo: "videos",
+    instruccionTitulo: "1.6 Videos de la unidad · Bloque Día 3 (Videos 5 al 7)",
+    instruccion: 'Mira los videos en el orden propuesto. Antes de cada uno <mark class="papel-hl">lee su propósito y, al terminar, responde la pregunta guía</mark>: te servirá para la autoevaluación. <span class="papel-nota">El video del NIST está en inglés: activa los subtítulos y en Configuración → Subtítulos → Traducir automáticamente elige Español.</span>',
     descripcion: "Videos del Día 3 (con la lectura 1.3): tríada CIA en ciberseguridad, NIST Cybersecurity Framework (CSF) 2.0 y pasos para implementar Zero Trust.",
     videos: [
       {
@@ -1372,6 +1883,8 @@ const RECURSOS = [
     podcastDownloadName: "Podcast_1.4_Marco_Normativo_FET.mp3",
     audioPregunta: "Después de escuchar, ¿qué norma colombiana y qué marco para gestionar el riesgo de la IA aplicarías a un sistema de IA de tu organización, y por qué?",
     audioNota: "Video y audio generados con inteligencia artificial a partir de la lectura 1.4 y revisados por el docente.",
+    instruccionTitulo: "1.4 Lectura: Marco normativo y ético",
+    instruccion: 'Lee la lectura guía 3 e <mark class="papel-hl">identifica qué norma colombiana y qué marco para gestionar el riesgo de la IA</mark> aplicarías a un sistema de IA de tu organización. Si prefieres escuchar, el audio de este ítem repasa la lectura. Después de escuchar, <mark class="papel-hl">¿qué norma colombiana y qué marco para gestionar el riesgo de la IA aplicarías a un sistema de IA de tu organización, y por qué?</mark> <span class="papel-nota">Audio generado con inteligencia artificial a partir de la lectura 1.4 y revisado por el docente.</span>',
     modo: "lectura-audio",
     descripcion: "Lectura guía 3 («Marco normativo y ético de la IA y la ciberseguridad»): Ley 1581 de 2012, Ley 1273 de 2009, CONPES 4144, MSPI, NIST AI RMF, ISO/IEC 42001 y UNESCO."
   },
@@ -1379,6 +1892,8 @@ const RECURSOS = [
     id: "r-16c", diaId: "dia4", diaTexto: "Día 4 · Límites, marco normativo y autoevaluación",
     codigo: "1.6", fase: "Inmersión conceptual", titulo: "Videos de alcances y límites (Videos 8 al 10)",
     tipo: "3 videos integrados", disponible: true, modo: "videos",
+    instruccionTitulo: "1.6 Videos de la unidad · Bloque Día 4 (Videos 8 al 10)",
+    instruccion: 'Mira los videos en el orden propuesto. Antes de cada uno <mark class="papel-hl">lee su propósito y, al terminar, responde la pregunta guía</mark>: te servirá para la autoevaluación. <span class="papel-nota">El video de Evidently AI está en inglés: activa los subtítulos y en Configuración → Subtítulos → Traducir automáticamente elige Español.</span>',
     descripcion: "Videos del Día 4 (con las lecturas 1.2 y 1.4): sesgos algorítmicos en la IA, concept drift (deriva de datos y concepto) e interpretabilidad vs. explicabilidad.",
     videos: [
       {
@@ -1416,37 +1931,45 @@ const RECURSOS = [
     codigo: "1.5", fase: "Inmersión conceptual", titulo: "Infografía: Mapa IA-ciberseguridad",
     tipo: "Infografía PDF", disponible: true,
     archivo: "Unidad%201/U1_05_Infografia_IA_Ciber.pdf", archivoNombre: "Unidad 1/U1_05_Infografia_IA_Ciber.pdf", modo: "iframe",
+    instruccionTitulo: "1.5 Infografía: Mapa IA-ciberseguridad",
+    instruccion: 'Revisa la infografía como <mark class="papel-hl">resumen visual de la unidad</mark> y úsala para repasar antes del laboratorio.',
     descripcion: "Resumen visual de la Unidad 1: cómo aprende la IA, ciclo de vida, cinco límites técnicos frente a la tríada CIA, marcos normativos en Colombia y controles Secure AI by Design."
   },
   {
     id: "r-17", diaId: "dia4", diaTexto: "Día 4 · Límites, marco normativo y autoevaluación",
-    codigo: "1.7", fase: "Inmersión conceptual", titulo: "Autoevaluación U1 (Interactiva + Especificación PDF)",
+    codigo: "1.7", fase: "Inmersión conceptual", titulo: "Autoevaluación U1",
     tipo: "Cuestionario + PDF", disponible: true,
     archivo: "Unidad%201/U1_07_Autoevaluacion_U1.pdf", archivoNombre: "Unidad 1/U1_07_Autoevaluacion_U1.pdf", modo: "quiz-pdf",
-    descripcion: "Cuestionario formativo sin nota con 10 preguntas de escenario (6 de IA y 4 de ciberseguridad). Puedes resolver la simulación interactiva o ver el PDF de especificación para Q10."
+    instruccionTitulo: "1.7 Autoevaluación U1",
+    instruccion: 'Resuelve la autoevaluación cuando termines las lecturas y los videos. <mark class="papel-hl">No tiene nota y tienes un solo intento.</mark> Al terminar, lee la retroalimentación de cada pregunta y, si fallaste alguna, vuelve a la sección que indica.',
+    descripcion: "Cuestionario formativo sin nota con 10 preguntas de escenario (6 de IA y 4 de ciberseguridad)."
   },
   {
     id: "r-18", diaId: "dia4", diaTexto: "Día 4 · Límites, marco normativo y autoevaluación",
     codigo: "1.8", fase: "Inmersión conceptual", titulo: "Lecturas complementarias (Referencias comentadas)",
     tipo: "PDF", disponible: true,
     archivo: "Unidad%201/U1_08_Referencias_U1.pdf", archivoNombre: "Unidad 1/U1_08_Referencias_U1.pdf", modo: "iframe",
+    instruccionTitulo: "1.8 Lecturas complementarias",
+    instruccion: 'Consulta estas fuentes para <mark class="papel-hl">sustentar tu ficha de análisis; cita al menos una</mark>.',
     descripcion: "Lista comentada de 7 fuentes clave (Apruzzese et al., NIST AI RMF, NIST CSF 2.0, CONPES 4144, ISO/IEC 42001, Ley 1581 y UNESCO) para sustentar la ficha 1.12."
   },
   {
     id: "r-110", diaId: "dia5", diaTexto: "Día 5 · Laboratorio práctico",
     codigo: "1.10", fase: "Práctica guiada", titulo: "Lab: Entrena y rompe un modelo",
-    tipo: "Notebook (.ipynb en Q10)", disponible: false,
-    descripcion: "Práctica guiada en Python donde ejecutas un clasificador real y modificas celdas marcadas «MODIFICA AQUÍ» para observar fallos, métricas e impacto en la tríada CIA.",
-    detallesQ10: [
-      "Ejecuta las celdas en orden en VS Code (uv) o Google Colab.",
-      "Registra en la bitácora cada experimento: qué cambió en las métricas y qué propiedad CIA se afectó.",
-      "Insumo directo para la entrega 1.11 del Día 7."
-    ]
+    tipo: "Notebook (.ipynb) + Datos (.csv)", disponible: true, modo: "lab",
+    notebookArchivo: "Unidad%201/U1_10_Lab_Entrena_Rompe.ipynb", notebookNombre: "U1_10_Lab_Entrena_Rompe.ipynb",
+    csvArchivo: "Unidad%201/U1_10_Datos_Sinteticos.csv", csvNombre: "U1_10_Datos_Sinteticos.csv",
+    colabUrl: "https://colab.research.google.com/github/sergiobeg19/Modulo1_semana1/blob/main/Unidad%201/U1_10_Lab_Entrena_Rompe.ipynb",
+    instruccionTitulo: "1.10 Lab: Entrena y rompe un modelo",
+    instruccion: 'Abre el notebook, ejecuta las celdas en orden y <mark class="papel-hl">modifica solo las marcadas «MODIFICA AQUÍ»</mark>. En cada experimento anota en la bitácora <mark class="papel-hl">qué cambió en las métricas y qué propiedad CIA se afectó</mark>.',
+    descripcion: "Práctica guiada en Python donde entrenas un filtro antiphishing con 10.000 correos sintéticos y lo rompes con 4 experimentos (sobreajuste, sesgo, deriva y envenenamiento)."
   },
   {
     id: "r-d6", diaId: "dia6", diaTexto: "Día 6 · Cierre de laboratorio y avance de ficha",
     codigo: "1.11–1.12", fase: "Práctica y valoración", titulo: "Cierre de bitácora y Sección E de la ficha",
     tipo: "Preparación de entregas", disponible: false,
+    instruccionTitulo: "Preparación de entregas (1.11 Bitácora y 1.12 Ficha)",
+    instruccion: "Completa la bitácora del laboratorio (PDF de máx. 2 páginas) y redacta la Sección E de tu ficha de análisis (tres controles y riesgo residual), verificando ambos con sus rúbricas antes de las entregas del Día 7.",
     descripcion: "Completa la bitácora del laboratorio (PDF de máx. 2 páginas) y redacta la Sección E de tu ficha de análisis (tres controles y riesgo residual), verificando ambos con sus rúbricas.",
     detallesQ10: [
       "1.11 Bitácora: consolida resultados de cada experimento y verifica que el notebook (.ipynb) esté completamente ejecutado.",
@@ -1457,8 +1980,10 @@ const RECURSOS = [
   {
     id: "r-111", diaId: "dia7", diaTexto: "Día 7 · Entregas de la Unidad 1",
     codigo: "1.11", fase: "Práctica guiada",
-    titulo: "Entrega: Laboratorio «Entrena y rompe un modelo»",
+    titulo: "Entrega: Lab (15 %)",
     tipo: "Buzón Q10 · 15 %", disponible: false,
+    instruccionTitulo: "1.11 Entrega: Lab (15 %)",
+    instruccion: 'Completa la bitácora y sube al buzón <mark class="papel-hl">el notebook ejecutado (.ipynb) y un PDF de 2 páginas</mark> con tus resultados. Revisa la rúbrica antes de entregar. <mark class="papel-hl">Vale 15 %.</mark> Fecha: final de la semana 1.',
     descripcion: "Entrega en buzón del notebook ejecutado (.ipynb) y el PDF de máximo 2 páginas con la bitácora y resultados.",
     detallesQ10: [
       "Peso en la nota del módulo: 15 %.",
@@ -1468,9 +1993,12 @@ const RECURSOS = [
   },
   {
     id: "r-112", diaId: "dia7", diaTexto: "Día 7 · Entregas de la Unidad 1",
-    codigo: "1.12", fase: "Valoración en contexto real",
-    titulo: "Entrega: Ficha de análisis y Foro de socialización (1.13)",
+    codigo: "1.12–1.13", fase: "Valoración en contexto real",
+    titulo: "Entrega: Ficha de análisis (25 %) y Foro de socialización",
     tipo: "Buzón y Foro Q10 · 25 %", disponible: false,
+    instruccionTitulo: "1.12 Entrega: Ficha de análisis (25 %) y 1.13 Foro",
+    instruccion: 'Elige un sistema de IA real, de tu organización o de uso público, y completa la ficha con la plantilla. Revisa antes el ejemplo resuelto. <mark class="papel-hl">Sube la ficha en PDF al buzón (máximo 3 páginas sin contar las referencias).</mark> Cita la fuente primaria de la unidad: el NIST CSF 2.0. <mark class="papel-hl">Vale 25 % junto con el foro 1.13</mark> (ficha 80 %, foro 20 %). Fecha: final de la semana 1.',
+    instruccionExtra: "1.13 Foro: Publica en el foro el resumen de tu ficha (250-300 palabras) y responde a 2 compañeros con al menos una mejora concreta para su análisis (mínimo 120 palabras por réplica). El foro está abierto todo el módulo, sin fecha límite, y se califica con lo publicado hasta el final de la semana 3. Sugerido: aporte al final de la semana 1, junto con la ficha, y réplicas hasta el día 2 de la semana 2.",
     descripcion: "Entrega de la ficha de análisis en PDF (máx. 3 páginas sin referencias) y publicación del resumen (250–300 palabras) en el foro 1.13.",
     detallesQ10: [
       "Peso: 25 % en conjunto con el foro 1.13 (Ficha 80 % + Foro 20 %).",
@@ -1577,20 +2105,13 @@ const PREGUNTAS_U1 = [
 // ESTADO Y PERSISTENCIA
 // =========================================================
 const STORAGE_KEY = "fet_u1_progreso_v3";
-const STORAGE_PODCAST_KEY = "fet_u1_podcasts_vistos_v1";
 let completados = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-let podcastsVistos = new Set(JSON.parse(localStorage.getItem(STORAGE_PODCAST_KEY) || "[]"));
-let recursoActualId = "r-12";
-let subtabActual = "pdf";
-
-function guardarPodcastsVistos() {
-  localStorage.setItem(STORAGE_PODCAST_KEY, JSON.stringify([...podcastsVistos]));
-}
+let recursoActualId = "inicio";
+let pasoActual = "inicio";
 
 function guardarProgreso() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...completados]));
   actualizarBarraAvance();
-  renderRecursosDelDia();
 }
 
 function actualizarBarraAvance() {
@@ -1607,6 +2128,14 @@ function renderPasosDias() {
   const cont = document.getElementById("pasos-dias");
   cont.innerHTML = "";
   const recActual = RECURSOS.find(r => r.id === recursoActualId);
+
+  const btnInicio = document.createElement("button");
+  btnInicio.type = "button";
+  btnInicio.className = "paso-dia" + (recursoActualId === "inicio" ? " activo" : "");
+  btnInicio.textContent = "Inicio";
+  btnInicio.title = "Mapa de contenidos de la Semana 1";
+  btnInicio.addEventListener("click", () => seleccionarInicio());
+  cont.appendChild(btnInicio);
 
   DIAS.forEach(dia => {
     const itemsDia = RECURSOS.filter(r => r.diaId === dia.id);
@@ -1625,35 +2154,8 @@ function renderPasosDias() {
   });
 }
 
-function renderRecursosDelDia() {
-  const cont = document.getElementById("dia-recursos-bar");
-  cont.innerHTML = "";
-  const recActual = RECURSOS.find(r => r.id === recursoActualId);
-  if (!recActual) return;
-
-  const itemsDia = RECURSOS.filter(r => r.diaId === recActual.diaId);
-  if (itemsDia.length <= 1) {
-    cont.style.display = "none";
-    return;
-  }
-  cont.style.display = "flex";
-
-  itemsDia.forEach(rec => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "rec-pill" + (rec.id === recursoActualId ? " activo" : "");
-    btn.innerHTML = `
-      <span class="pill-cod">${rec.codigo}</span>
-      <span>${rec.titulo}</span>
-      ${completados.has(rec.id) ? '<span class="pill-ok" aria-label="Completado">✓</span>' : ''}
-    `;
-    btn.addEventListener("click", () => seleccionarRecurso(rec.id));
-    cont.appendChild(btn);
-  });
-}
-
 // =========================================================
-// VISOR PRINCIPAL
+// VISOR PRINCIPAL (PORTADA 7 DÍAS + FLUJO LINEAL CON INSTRUCCIÓN PREVIA)
 // =========================================================
 let cleanupPodcastStudio = null;
 
@@ -1664,26 +2166,49 @@ function limpiarPodcastStudio() {
   }
 }
 
-function seleccionarRecurso(id, subtabPreferida = null) {
-  limpiarPodcastStudio();
-  recursoActualId = id;
-  const rec = RECURSOS.find(r => r.id === id);
-  if (!rec) return;
-
-  if (subtabPreferida) {
-    subtabActual = subtabPreferida;
-  } else if (rec.modo === "quiz-pdf") {
-    subtabActual = "quiz";
-  } else {
-    subtabActual = "pdf";
+function obtenerPasosRecurso(rec) {
+  if (!rec.disponible) {
+    return [{ id: "q10", etiqueta: "Instrucción Q10" }];
   }
+  if (rec.modo === "lectura-audio") {
+    return [
+      { id: "instruccion", etiqueta: "Instrucción previa", siguienteLbl: "Abrir Lectura guía (PDF) →" },
+      { id: "pdf", etiqueta: "Lectura guía (PDF)", siguienteLbl: rec.podcastVideo ? "Continuar al Video-Podcast →" : "Continuar al Podcast de repaso →" },
+      { id: "audio", etiqueta: rec.podcastVideo ? "Podcast de repaso (Video y audio)" : "Podcast de repaso (Audio MP3)" }
+    ];
+  }
+  if (rec.modo === "videos") {
+    return [
+      { id: "instruccion", etiqueta: "Instrucción previa", siguienteLbl: "Ver videos del día →" },
+      { id: "videos", etiqueta: "Videos integrados" }
+    ];
+  }
+  if (rec.modo === "quiz-pdf") {
+    return [
+      { id: "instruccion", etiqueta: "Instrucción previa", siguienteLbl: "Iniciar autoevaluación interactiva →" },
+      { id: "quiz", etiqueta: "Autoevaluación interactiva (10 preguntas)" }
+    ];
+  }
+  if (rec.modo === "entorno") {
+    return [
+      { id: "instruccion", etiqueta: "Instrucción previa", siguienteLbl: "Abrir guía paso a paso (PDF) →" },
+      { id: "pdf", etiqueta: "Guía de preparación del entorno (PDF)", siguienteLbl: "Continuar al video y descarga del proyecto →" },
+      { id: "entorno-recursos", etiqueta: "Video de apoyo y proyecto (.zip)" }
+    ];
+  }
+  if (rec.modo === "lab") {
+    return [
+      { id: "instruccion", etiqueta: "Instrucción previa", siguienteLbl: "Ir a archivos y guía del laboratorio →" },
+      { id: "lab-panel", etiqueta: "Descargas y mapa del laboratorio" }
+    ];
+  }
+  return [
+    { id: "instruccion", etiqueta: "Instrucción previa", siguienteLbl: "Abrir documento (PDF) →" },
+    { id: "pdf", etiqueta: "Documento PDF" }
+  ];
+}
 
-  document.getElementById("v-dia").textContent = rec.diaTexto;
-  document.getElementById("v-fase").textContent = rec.fase;
-  document.getElementById("v-tipo").textContent = rec.tipo;
-  document.getElementById("v-titulo").textContent = `${rec.codigo} · ${rec.titulo}`;
-  document.getElementById("v-desc").textContent = rec.descripcion;
-
+function renderControlesHeader(rec) {
   const ctrl = document.getElementById("v-controles");
   ctrl.innerHTML = "";
   const btnFs = document.createElement("button");
@@ -1694,7 +2219,7 @@ function seleccionarRecurso(id, subtabPreferida = null) {
   btnFs.addEventListener("click", alternarPantallaCompleta);
   ctrl.appendChild(btnFs);
 
-  if (rec.audio) {
+  if (rec && rec.audio) {
     const a2 = document.createElement("a");
     a2.className = "btn";
     a2.href = rec.audio;
@@ -1708,60 +2233,349 @@ function seleccionarRecurso(id, subtabPreferida = null) {
     ctrl.appendChild(a2);
   }
 
-  if (rec.modo === "lectura-audio" && subtabActual === "audio" && !podcastsVistos.has(rec.id)) {
-    podcastsVistos.add(rec.id);
-    guardarPodcastsVistos();
+  if (rec && rec.zipArchivo) {
+    const aZip = document.createElement("a");
+    aZip.className = "btn";
+    aZip.href = rec.zipArchivo;
+    aZip.download = rec.zipNombre;
+    aZip.textContent = "Descargar Proyecto (.zip)";
+    ctrl.appendChild(aZip);
   }
 
-  const subtabs = document.getElementById("v-subtabs");
-  if (rec.modo === "lectura-audio") {
-    subtabs.style.display = "flex";
-    const podcastTabLabel = rec.podcastVideo ? "Podcast de repaso (Video y audio)" : "Podcast de repaso (Audio MP3)";
-    const yaVioPodcast = podcastsVistos.has(rec.id);
-    const badgePodcast = yaVioPodcast
-      ? '<span class="subtab-badge visto">✓ Abierto</span>'
-      : '<span class="subtab-badge">Pendiente</span>';
-    const clasePendiente = !yaVioPodcast && subtabActual !== "audio" ? " pendiente" : "";
-    subtabs.innerHTML = `
-      <button type="button" class="subtab-btn ${subtabActual === "pdf" ? "activo" : ""}" data-st="pdf"><span class="subtab-paso">Paso 1</span><span>Lectura guía (PDF)</span></button>
-      <button type="button" class="subtab-btn ${subtabActual === "audio" ? "activo" : ""}${clasePendiente}" data-st="audio"><span class="subtab-paso">Paso 2</span><span>${podcastTabLabel}</span>${badgePodcast}</button>
-    `;
-    subtabs.querySelectorAll(".subtab-btn").forEach(b => {
-      b.addEventListener("click", () => seleccionarRecurso(rec.id, b.dataset.st));
-    });
-  } else if (rec.modo === "quiz-pdf") {
-    subtabs.style.display = "flex";
-    subtabs.innerHTML = `
-      <button class="subtab-btn ${subtabActual === "quiz" ? "activo" : ""}" data-st="quiz">Simulación interactiva (10 preguntas)</button>
-      <button class="subtab-btn ${subtabActual === "pdf" ? "activo" : ""}" data-st="pdf">Documento PDF de especificación para Q10</button>
-    `;
-    subtabs.querySelectorAll(".subtab-btn").forEach(b => {
-      b.addEventListener("click", () => seleccionarRecurso(rec.id, b.dataset.st));
-    });
-  } else {
-    subtabs.style.display = "none";
-    subtabs.innerHTML = "";
+  if (rec && rec.notebookArchivo) {
+    const aNb = document.createElement("a");
+    aNb.className = "btn";
+    aNb.href = rec.notebookArchivo;
+    aNb.download = rec.notebookNombre;
+    aNb.textContent = "Descargar .ipynb";
+    ctrl.appendChild(aNb);
   }
+}
+
+function seleccionarInicio() {
+  limpiarPodcastStudio();
+  recursoActualId = "inicio";
+  pasoActual = "inicio";
+
+  document.getElementById("v-titulo").textContent = "Contenido de la Semana 1 · Ruta de 7 días";
+  document.getElementById("v-desc").textContent = "Empieza aquí: selecciona un día en el mapa o pulsa «Comenzar recorrido» para avanzar en orden por cada recurso.";
+  renderControlesHeader(null);
+
+  const body = document.getElementById("v-body");
+  body.innerHTML = "";
+  renderInicioMapa(body);
+
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const lblCheck = document.getElementById("lbl-check");
+  lblCheck.style.visibility = "hidden";
+  btnPrev.textContent = "← Inicio";
+  btnPrev.disabled = true;
+  btnNext.textContent = "Comenzar recorrido (Día 2) →";
+  btnNext.disabled = false;
+
+  renderPasosDias();
+}
+
+function renderInicioMapa(container) {
+  const wrap = document.createElement("div");
+  wrap.className = "ruta-wrap";
+
+  const cardsHtml = RUTA_SEMANA.map(d => {
+    const itemsDia = d.diaId ? RECURSOS.filter(r => r.diaId === d.diaId) : [];
+    const hecho = itemsDia.length > 0 && itemsDia.every(r => completados.has(r.id));
+    const listaHtml = d.items.map(it => `<li>${it}</li>`).join("");
+    const okBadge = hecho ? '<span class="ruta-dia-ok" aria-label="Completado">✓</span>' : "";
+    const inner = `
+      <div class="ruta-dia-shell">
+        <div class="ruta-dia-in">
+          <div class="ruta-dia-pill ${d.colorClase}"><span>${d.corto}</span>${okBadge}</div>
+          <div class="ruta-dia-tit">${d.titulo}</div>
+          <ul class="ruta-dia-lista">${listaHtml}</ul>
+          <div class="ruta-dia-pie">${d.pie}</div>
+        </div>
+      </div>
+    `;
+    if (!d.diaId) {
+      return `<div class="ruta-dia-item sin-vinculo" aria-label="${d.corto}: ${d.titulo} (sin vínculo)">${inner}</div>`;
+    }
+    return `<button type="button" class="ruta-dia-item${hecho ? " dia-hecho" : ""}" data-dia="${d.diaId}" aria-label="Ir a ${d.corto}: ${d.titulo}">${inner}</button>`;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div class="ruta-intro">
+      <strong>1.1 Guía de la Unidad 1 ·</strong> Empieza aquí: este mapa te indica el orden de los recursos, qué hacer cada día y qué entregas al final de la semana 1. Haz clic en <strong>Día 2 a Día 7</strong> para ir directo a ese día.
+    </div>
+    <div class="ruta-grid">${cardsHtml}</div>
+    <div class="ruta-cta-bar">
+      <p class="ruta-leyenda">El <strong>Día 1</strong> corresponde a la bienvenida, diagnóstico y encuentro sincrónico en Q10. El recorrido interactivo inicia en el <strong>Día 2</strong>.</p>
+      <button type="button" class="btn btn-prim btn-lg" id="btn-comenzar-ruta">Comenzar recorrido (Día 2) →</button>
+    </div>
+  `;
+
+  wrap.querySelectorAll("button.ruta-dia-item[data-dia]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const firstRec = RECURSOS.find(r => r.diaId === btn.dataset.dia);
+      if (firstRec) seleccionarRecurso(firstRec.id);
+    });
+  });
+
+  wrap.querySelector("#btn-comenzar-ruta").addEventListener("click", () => {
+    if (RECURSOS.length > 0) seleccionarRecurso(RECURSOS[0].id);
+  });
+
+  container.appendChild(wrap);
+}
+
+function iconoHerramientaSvg(rec) {
+  if (!rec.disponible) {
+    if (rec.diaId === "dia7") {
+      return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+  }
+  if (rec.modo === "lectura-audio") {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+  }
+  if (rec.modo === "videos") {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>';
+  }
+  if (rec.modo === "quiz-pdf") {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+  }
+  if (rec.modo === "entorno" || rec.modo === "lab") {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>';
+}
+
+function renderInstruccionPrevia(container, rec, pasos) {
+  const wrap = document.createElement("div");
+  wrap.className = "papel-tapiz";
+
+  const pasoSiguiente = pasos[1] || null;
+  const ctaTexto = ((pasos[0] && pasos[0].siguienteLbl) ? pasos[0].siguienteLbl : "Abrir recurso").replace(/\s*→\s*$/, "");
+
+  let timelineHtml = "";
+  if (rec.modo === "lectura-audio") {
+    const tipoPod = rec.podcastVideo ? "Podcast de repaso (video y audio)" : "Podcast de repaso (audio MP3)";
+    timelineHtml = `
+      <p class="papel-etiqueta">Recorrido de este recurso</p>
+      <div class="papel-ruta">
+        <div class="papel-ruta-linea" aria-hidden="true"></div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">1</div>
+          <p class="papel-ruta-txt"><strong>Lectura guía (PDF)</strong><span class="papel-ruta-sub">Revisa el documento completo de la lectura.</span></p>
+        </div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">2</div>
+          <p class="papel-ruta-txt"><strong>${tipoPod}</strong><span class="papel-ruta-sub">Refuerza los conceptos clave y reflexiona con la pregunta guía.</span></p>
+        </div>
+      </div>
+    `;
+  } else if (rec.modo === "videos" && rec.videos) {
+    const vidsHtml = rec.videos.map((v, i) => `
+      <div class="papel-ruta-paso">
+        <div class="papel-ruta-num">${i + 1}</div>
+        <p class="papel-ruta-txt"><strong>Video ${v.num} · ${v.titulo}</strong><span class="papel-ruta-sub">${v.proposito}</span></p>
+      </div>
+    `).join("");
+    timelineHtml = `
+      <p class="papel-etiqueta">Videos incluidos en este bloque</p>
+      <div class="papel-ruta">
+        <div class="papel-ruta-linea" aria-hidden="true"></div>
+        ${vidsHtml}
+      </div>
+    `;
+  } else if (rec.modo === "entorno") {
+    timelineHtml = `
+      <p class="papel-etiqueta">Recorrido de esta configuración</p>
+      <div class="papel-ruta">
+        <div class="papel-ruta-linea" aria-hidden="true"></div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">1</div>
+          <p class="papel-ruta-txt"><strong>Guía paso a paso (PDF)</strong><span class="papel-ruta-sub">Instala VS Code, extensiones Python/Jupyter y uv, y crea el proyecto con <code>uv sync</code>.</span></p>
+        </div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">2</div>
+          <p class="papel-ruta-txt"><strong>Video de apoyo y proyecto (.zip)</strong><span class="papel-ruta-sub">Descarga <code>U1_09_Proyecto_FIA.zip</code>, mira el video y ejecuta el notebook de prueba (o usa Google Colab como Plan B).</span></p>
+        </div>
+      </div>
+    `;
+  } else if (rec.modo === "lab") {
+    timelineHtml = `
+      <p class="papel-etiqueta">Pasos para ejecutar el laboratorio</p>
+      <div class="papel-ruta">
+        <div class="papel-ruta-linea" aria-hidden="true"></div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">1</div>
+          <p class="papel-ruta-txt"><strong>Descarga los dos archivos</strong><span class="papel-ruta-sub"><code>U1_10_Lab_Entrena_Rompe.ipynb</code> y <code>U1_10_Datos_Sinteticos.csv</code> (o abre el notebook directo en Google Colab).</span></p>
+        </div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">2</div>
+          <p class="papel-ruta-txt"><strong>Entrena y rompe el modelo</strong><span class="papel-ruta-sub">Configura tu semilla personal (1–9999), ejecuta en orden y edita solo las celdas <strong>MODIFICA AQUÍ</strong>.</span></p>
+        </div>
+        <div class="papel-ruta-paso">
+          <div class="papel-ruta-num">3</div>
+          <p class="papel-ruta-txt"><strong>Registra tus hallazgos</strong><span class="papel-ruta-sub">Anota en la bitácora del 1.11 los cambios en métricas y la propiedad CIA afectada en los 4 experimentos.</span></p>
+        </div>
+      </div>
+    `;
+  }
+
+  let botonesExtra = "";
+  if (rec.modo === "quiz-pdf") {
+    botonesExtra = `
+      <button type="button" class="papel-link-sec" id="btn-ver-pdf-spec">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Ver especificación PDF para Q10</span>
+      </button>`;
+  } else if (rec.modo === "lectura-audio") {
+    botonesExtra = `
+      <button type="button" class="papel-link-sec" id="btn-ir-podcast-directo">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>${rec.podcastVideo ? "Ir directo al video-podcast" : "Ir directo al podcast (MP3)"}</span>
+      </button>`;
+  } else if (rec.modo === "entorno" && rec.zipArchivo) {
+    botonesExtra = `
+      <a class="papel-link-sec" href="${rec.zipArchivo}" download="${rec.zipNombre}">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Descargar proyecto (${rec.zipNombre})</span>
+      </a>`;
+  } else if (rec.modo === "lab" && rec.colabUrl) {
+    botonesExtra = `
+      <a class="papel-link-sec" href="${rec.colabUrl}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span>Abrir en Google Colab (Plan B)</span>
+      </a>`;
+  }
+
+  wrap.innerHTML = `
+    <div class="papel-stack">
+      <div class="papel-capa-1" aria-hidden="true"></div>
+      <div class="papel-capa-2" aria-hidden="true"></div>
+      <div class="papel-hoja">
+        <div class="papel-cinta" aria-hidden="true"></div>
+        <div class="papel-doblez-1" aria-hidden="true"></div>
+        <div class="papel-doblez-2" aria-hidden="true"></div>
+        <div class="papel-sello" aria-hidden="true">Antes de avanzar</div>
+
+        <div class="papel-cartel">
+          <div class="papel-cartel-in">
+            <div class="papel-cartel-meta">
+              ${iconoHerramientaSvg(rec)}
+              <span>Instrucción previa · ${rec.diaTexto.toLowerCase()}</span>
+            </div>
+            <div class="papel-cartel-tit">${rec.instruccionTitulo || (rec.codigo + " · " + rec.titulo)}</div>
+          </div>
+          <div class="papel-cartel-pliegue" aria-hidden="true"></div>
+        </div>
+
+        <p class="papel-etiqueta">¿Qué debes hacer antes de avanzar?</p>
+        <p class="papel-parrafo">${rec.instruccion || rec.descripcion}</p>
+
+        ${timelineHtml}
+
+        <div class="papel-acciones">
+          <button type="button" class="papel-btn-prim" id="btn-abrir-herramienta">
+            <span>${ctaTexto}</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          ${botonesExtra}
+        </div>
+      </div>
+    </div>
+  `;
+
+  wrap.querySelector("#btn-abrir-herramienta").addEventListener("click", () => {
+    if (pasoSiguiente) seleccionarRecurso(rec.id, pasoSiguiente.id);
+  });
+
+  const btnPdfSpec = wrap.querySelector("#btn-ver-pdf-spec");
+  if (btnPdfSpec) {
+    btnPdfSpec.addEventListener("click", () => seleccionarRecurso(rec.id, "pdf"));
+  }
+
+  const btnPodDirecto = wrap.querySelector("#btn-ir-podcast-directo");
+  if (btnPodDirecto) {
+    btnPodDirecto.addEventListener("click", () => seleccionarRecurso(rec.id, "audio"));
+  }
+
+  container.appendChild(wrap);
+}
+
+function seleccionarRecurso(id, pasoPreferido = null) {
+  limpiarPodcastStudio();
+  recursoActualId = id;
+  const rec = RECURSOS.find(r => r.id === id);
+  if (!rec) return;
+
+  const pasos = obtenerPasosRecurso(rec);
+  if (pasoPreferido && (pasos.some(p => p.id === pasoPreferido) || (rec.modo === "quiz-pdf" && pasoPreferido === "pdf"))) {
+    pasoActual = pasoPreferido;
+  } else {
+    pasoActual = pasos[0].id;
+  }
+
+  const pasoObj = pasos.find(p => p.id === pasoActual);
+  const subtituloPaso = pasoActual === "pdf" && rec.modo === "quiz-pdf"
+    ? "Documento PDF de especificación para Q10"
+    : (pasoObj ? pasoObj.etiqueta : "");
+
+  document.getElementById("v-titulo").textContent = `${rec.codigo} · ${rec.titulo}`;
+  document.getElementById("v-desc").textContent = `${rec.diaTexto}${subtituloPaso ? " · " + subtituloPaso : ""}`;
+  renderControlesHeader(rec);
 
   const body = document.getElementById("v-body");
   body.innerHTML = "";
 
   if (!rec.disponible) {
-    const itemsHtml = (rec.detallesQ10 || []).map(t => `<li>${t}</li>`).join("");
+    const itemsHtml = (rec.detallesQ10 || []).map((t, i) => `
+      <div class="papel-ruta-paso">
+        <div class="papel-ruta-num">${i + 1}</div>
+        <p class="papel-ruta-txt">${t}</p>
+      </div>
+    `).join("");
+    const extraHtml = rec.instruccionExtra
+      ? `<div class="papel-extra"><strong>Foro de socialización (1.13)</strong>${rec.instruccionExtra}</div>`
+      : "";
     body.innerHTML = `
-      <div class="q10-placeholder">
-        <div class="q10-box">
-          <h3>Actividad gestionada en plataforma Q10</h3>
-          <p>${rec.descripcion}</p>
-          <ul>${itemsHtml}</ul>
-          <div class="caja-inst">
-            <h4>Ubicación en la Unidad 1</h4>
-            <p style="margin:0"><strong>${rec.diaTexto}</strong> · Fase: ${rec.fase}.</p>
+      <div class="papel-tapiz">
+        <div class="papel-stack">
+          <div class="papel-capa-1" aria-hidden="true"></div>
+          <div class="papel-capa-2" aria-hidden="true"></div>
+          <div class="papel-hoja">
+            <div class="papel-cinta" aria-hidden="true"></div>
+            <div class="papel-doblez-1" aria-hidden="true"></div>
+            <div class="papel-doblez-2" aria-hidden="true"></div>
+            <div class="papel-sello" aria-hidden="true">Actividad en Q10</div>
+
+            <div class="papel-cartel">
+              <div class="papel-cartel-in">
+                <div class="papel-cartel-meta">
+                  ${iconoHerramientaSvg(rec)}
+                  <span>Actividad en plataforma Q10 · ${rec.diaTexto.toLowerCase()}</span>
+                </div>
+                <div class="papel-cartel-tit">${rec.instruccionTitulo || (rec.codigo + " · " + rec.titulo)}</div>
+              </div>
+              <div class="papel-cartel-pliegue" aria-hidden="true"></div>
+            </div>
+
+            <p class="papel-etiqueta">Instrucción oficial</p>
+            <p class="papel-parrafo">${rec.instruccion || rec.descripcion}</p>
+            ${extraHtml}
+            <p class="papel-etiqueta">Puntos clave para completar en Q10</p>
+            <div class="papel-ruta" style="margin-bottom:0">
+              <div class="papel-ruta-linea" aria-hidden="true"></div>
+              ${itemsHtml}
+            </div>
           </div>
         </div>
       </div>
     `;
-  } else if (rec.modo === "lectura-audio" && subtabActual === "audio") {
+  } else if (pasoActual === "instruccion") {
+    renderInstruccionPrevia(body, rec, pasos);
+  } else if (rec.modo === "lectura-audio" && pasoActual === "audio") {
     if (rec.podcastVideo) {
       renderPodcastStudio(body, rec);
     } else {
@@ -1782,10 +2596,14 @@ function seleccionarRecurso(id, subtabPreferida = null) {
         </div>
       `;
     }
-  } else if (rec.modo === "quiz-pdf" && subtabActual === "quiz") {
+  } else if (rec.modo === "quiz-pdf" && pasoActual === "quiz") {
     renderQuiz(body);
-  } else if (rec.modo === "videos") {
+  } else if (rec.modo === "videos" && pasoActual === "videos") {
     renderVideos(body, rec.videos || []);
+  } else if (rec.modo === "entorno" && pasoActual === "entorno-recursos") {
+    renderEntornoRecursos(body, rec);
+  } else if (rec.modo === "lab" && pasoActual === "lab-panel") {
+    renderLabPanel(body, rec);
   } else {
     const iframe = document.createElement("iframe");
     iframe.className = "visor-iframe";
@@ -1795,30 +2613,162 @@ function seleccionarRecurso(id, subtabPreferida = null) {
   }
 
   const idx = RECURSOS.findIndex(r => r.id === id);
+  const pasoIdx = pasos.findIndex(p => p.id === pasoActual);
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
-  const esLecturaConPodcast = rec.modo === "lectura-audio";
+  const lblCheck = document.getElementById("lbl-check");
+  lblCheck.style.visibility = "visible";
 
-  if (esLecturaConPodcast && subtabActual === "pdf") {
-    btnPrev.textContent = "← Recurso anterior";
-    btnPrev.disabled = idx <= 0;
-    btnNext.textContent = "Continuar al Podcast de repaso →";
-    btnNext.disabled = false;
-  } else if (esLecturaConPodcast && subtabActual === "audio") {
-    btnPrev.textContent = "← Volver a la Lectura guía (PDF)";
+  // Botón Anterior
+  if (rec.modo === "quiz-pdf" && pasoActual === "pdf") {
+    btnPrev.textContent = "← Volver a la instrucción";
     btnPrev.disabled = false;
-    btnNext.textContent = "Siguiente recurso →";
-    btnNext.disabled = idx >= RECURSOS.length - 1;
+  } else if (pasoIdx > 0) {
+    const prevStep = pasos[pasoIdx - 1];
+    btnPrev.textContent = `← Volver a ${prevStep.etiqueta}`;
+    btnPrev.disabled = false;
+  } else if (idx === 0) {
+    btnPrev.textContent = "← Volver al mapa de inicio";
+    btnPrev.disabled = false;
   } else {
     btnPrev.textContent = "← Recurso anterior";
-    btnPrev.disabled = idx <= 0;
-    btnNext.textContent = "Siguiente recurso →";
-    btnNext.disabled = idx >= RECURSOS.length - 1;
+    btnPrev.disabled = false;
+  }
+
+  // Botón Siguiente
+  if (rec.modo === "quiz-pdf" && pasoActual === "pdf") {
+    btnNext.textContent = "Iniciar autoevaluación interactiva →";
+    btnNext.disabled = false;
+  } else if (pasoIdx >= 0 && pasoIdx < pasos.length - 1) {
+    const currStep = pasos[pasoIdx];
+    btnNext.textContent = currStep.siguienteLbl || `Continuar: ${pasos[pasoIdx + 1].etiqueta} →`;
+    btnNext.disabled = false;
+  } else if (idx < RECURSOS.length - 1) {
+    const nextRec = RECURSOS[idx + 1];
+    btnNext.textContent = `Siguiente: ${nextRec.codigo} · ${nextRec.titulo.split("(")[0].trim()} →`;
+    btnNext.disabled = false;
+  } else {
+    btnNext.textContent = "Fin de la Unidad 1";
+    btnNext.disabled = true;
   }
 
   document.getElementById("chk-actual").checked = completados.has(recursoActualId);
   renderPasosDias();
-  renderRecursosDelDia();
+}
+
+// =========================================================
+// ENTORNO 1.9 Y LABORATORIO 1.10
+// =========================================================
+function renderEntornoRecursos(container, rec) {
+  const wrap = document.createElement("div");
+  wrap.className = "lab-wrap";
+
+  const vid = rec.videoApoyo;
+  wrap.innerHTML = `
+    <section class="lab-panel">
+      <h3>Archivos y accesos para preparar tu entorno (1.9)</h3>
+      <p style="margin:0;font-size:.92rem">Descarga el proyecto base del curso para descomprimirlo y abrirlo en Visual Studio Code con <code>uv sync</code>, o abre Google Colaboratory si vas a usar el Plan B en el navegador.</p>
+      <div class="lab-dl-grid">
+        <a class="lab-dl-card" href="${rec.zipArchivo}" download="${rec.zipNombre}">
+          <span class="lab-dl-tag">Proyecto · ZIP</span>
+          <span class="lab-dl-tit">Descargar ${rec.zipNombre}</span>
+          <span class="lab-dl-sub">Contiene la estructura inicial y el notebook de prueba para verificar Python + uv.</span>
+        </a>
+        <a class="lab-dl-card" href="${rec.archivo}" download="U1_09_Guia_Entorno_uv.pdf">
+          <span class="lab-dl-tag">Guía · PDF</span>
+          <span class="lab-dl-tit">Descargar guía paso a paso</span>
+          <span class="lab-dl-sub">Instrucciones de instalación en Windows/macOS, solución de errores y Plan B.</span>
+        </a>
+        <a class="lab-dl-card colab" href="https://colab.research.google.com/" target="_blank" rel="noopener">
+          <span class="lab-dl-tag">Plan B · En línea</span>
+          <span class="lab-dl-tit">Abrir Google Colaboratory ↗</span>
+          <span class="lab-dl-sub">Alternativa sin instalaciones si tu equipo tiene restricciones corporativas.</span>
+        </a>
+      </div>
+    </section>
+
+    <article class="video-card">
+      <div class="video-media">
+        <iframe loading="lazy" src="https://www.youtube.com/embed/${vid.ytId}" title="${vid.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <div>
+          <div class="video-head">
+            <span class="video-num">1.9</span>
+            <div>
+              <h3>${vid.titulo}</h3>
+              <p class="video-meta">Video de apoyo oficial · Configuración de entorno</p>
+            </div>
+          </div>
+          <div class="video-det" style="margin-top:10px">
+            <p><span class="video-rot">Propósito.</span> Acompañarte visualmente en la instalación y verificación del entorno para evitar bloqueos el Día 5.</p>
+            <p><span class="video-rot">Verificación.</span> Cuando el notebook de prueba dentro de <code>${rec.zipNombre}</code> se ejecute sin errores, tu entorno queda listo.</p>
+          </div>
+        </div>
+        <div class="video-actions">
+          <a class="btn btn-prim" href="${vid.url}" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>
+      </div>
+    </article>
+  `;
+  container.appendChild(wrap);
+}
+
+function renderLabPanel(container, rec) {
+  const wrap = document.createElement("div");
+  wrap.className = "lab-wrap";
+
+  wrap.innerHTML = `
+    <section class="lab-panel">
+      <h3>Archivos del laboratorio 1.10 · Entrena y rompe un modelo</h3>
+      <p style="margin:0;font-size:.92rem">Descarga ambos archivos y guárdalos en la <strong>misma carpeta</strong> del proyecto de 1.9 en VS Code (kernel <code>proyecto-fia</code>). Si trabajas en Google Colab (Plan B), descarga el CSV y súbelo cuando lo pida la celda 0.</p>
+      <div class="lab-dl-grid">
+        <a class="lab-dl-card" href="${rec.notebookArchivo}" download="${rec.notebookNombre}">
+          <span class="lab-dl-tag">Notebook · .ipynb</span>
+          <span class="lab-dl-tit">Descargar ${rec.notebookNombre}</span>
+          <span class="lab-dl-sub">Práctica guiada en Python con celdas marcadas «MODIFICA AQUÍ».</span>
+        </a>
+        <a class="lab-dl-card" href="${rec.csvArchivo}" download="${rec.csvNombre}">
+          <span class="lab-dl-tag">Dataset · .csv</span>
+          <span class="lab-dl-tit">Descargar ${rec.csvNombre}</span>
+          <span class="lab-dl-sub">10.000 correos sintéticos (8 características medibles + etiqueta phishing).</span>
+        </a>
+        <a class="lab-dl-card colab" href="${rec.colabUrl}" target="_blank" rel="noopener">
+          <span class="lab-dl-tag">Plan B · 1 clic</span>
+          <span class="lab-dl-tit">Abrir notebook en Google Colab ↗</span>
+          <span class="lab-dl-sub">Abre el notebook directo en Colab; recuerda tener el CSV descargado para subirlo en la celda 0.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lab-panel">
+      <h3>Estructura del laboratorio y los 4 experimentos</h3>
+      <p style="margin:0;font-size:.9rem">Ejecuta las celdas en orden con <code>Mayús + Enter</code>. Al final de la Parte 1 y de cada experimento responde en tu bitácora del 1.11.</p>
+      <div class="caja-inst" style="margin:12px 0">
+        <h4>Parte 1 · Entrena y mide el filtro antiphishing (secciones 0 a 6)</h4>
+        <p style="margin:0;font-size:.88rem">Configura tu <strong>semilla personal</strong> (1 a 9999), explora los 10.000 correos sintéticos, divide en entrenamiento/validación/prueba, entrena un árbol de decisión y evalúa matriz de confusión, precision, recall y desempeño por idioma.</p>
+      </div>
+      <div class="lab-exp-grid">
+        <div class="lab-exp-card">
+          <strong>Experimento 1 · Sobreajuste (sección 7)</strong>
+          Evalúa qué ocurre al aumentar la complejidad del árbol y cómo impacta el desempeño real.
+        </div>
+        <div class="lab-exp-card">
+          <strong>Experimento 2 · Sesgo (sección 8)</strong>
+          Analiza el rendimiento desigual entre grupos de correos y sus implicaciones éticas y operacionales.
+        </div>
+        <div class="lab-exp-card">
+          <strong>Experimento 3 · Deriva / Drift (sección 9)</strong>
+          Observa cómo se degrada el filtro cuando cambian los patrones de los atacantes sin reentrenar.
+        </div>
+        <div class="lab-exp-card">
+          <strong>Experimento 4 · Envenenamiento (sección 10)</strong>
+          Simula datos manipulados en el entrenamiento y relaciona el fallo con la tríada CIA y controles.
+        </div>
+      </div>
+    </section>
+  `;
+  container.appendChild(wrap);
 }
 
 // =========================================================
@@ -2375,37 +3325,89 @@ document.addEventListener("keydown", e => {
   }
 });
 
+function desplazarAlVisor() {
+  const card = document.getElementById("visor-card");
+  if (card && !esPantallaCompleta()) {
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 document.getElementById("btn-prev").addEventListener("click", () => {
+  if (recursoActualId === "inicio") return;
   const rec = RECURSOS.find(r => r.id === recursoActualId);
-  if (rec && rec.modo === "lectura-audio" && subtabActual === "audio") {
-    seleccionarRecurso(rec.id, "pdf");
-    document.getElementById("visor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!rec) return;
+
+  if (rec.modo === "quiz-pdf" && pasoActual === "pdf") {
+    seleccionarRecurso(rec.id, "instruccion");
+    desplazarAlVisor();
     return;
   }
+
+  const pasos = obtenerPasosRecurso(rec);
+  const pasoIdx = pasos.findIndex(p => p.id === pasoActual);
+  if (pasoIdx > 0) {
+    seleccionarRecurso(rec.id, pasos[pasoIdx - 1].id);
+    desplazarAlVisor();
+    return;
+  }
+
   const idx = RECURSOS.findIndex(r => r.id === recursoActualId);
-  if (idx > 0) seleccionarRecurso(RECURSOS[idx - 1].id);
+  if (idx === 0) {
+    seleccionarInicio();
+    desplazarAlVisor();
+    return;
+  }
+  if (idx > 0) {
+    const prevRec = RECURSOS[idx - 1];
+    const prevPasos = obtenerPasosRecurso(prevRec);
+    seleccionarRecurso(prevRec.id, prevPasos[prevPasos.length - 1].id);
+    desplazarAlVisor();
+  }
 });
 
 document.getElementById("btn-next").addEventListener("click", () => {
-  const rec = RECURSOS.find(r => r.id === recursoActualId);
-  if (rec && rec.modo === "lectura-audio" && subtabActual === "pdf") {
-    seleccionarRecurso(rec.id, "audio");
-    document.getElementById("visor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (recursoActualId === "inicio") {
+    if (RECURSOS.length > 0) {
+      seleccionarRecurso(RECURSOS[0].id);
+      desplazarAlVisor();
+    }
     return;
   }
+
+  const rec = RECURSOS.find(r => r.id === recursoActualId);
+  if (!rec) return;
+
+  if (rec.modo === "quiz-pdf" && pasoActual === "pdf") {
+    seleccionarRecurso(rec.id, "quiz");
+    desplazarAlVisor();
+    return;
+  }
+
+  const pasos = obtenerPasosRecurso(rec);
+  const pasoIdx = pasos.findIndex(p => p.id === pasoActual);
+  if (pasoIdx >= 0 && pasoIdx < pasos.length - 1) {
+    seleccionarRecurso(rec.id, pasos[pasoIdx + 1].id);
+    desplazarAlVisor();
+    return;
+  }
+
   const idx = RECURSOS.findIndex(r => r.id === recursoActualId);
-  if (idx < RECURSOS.length - 1) seleccionarRecurso(RECURSOS[idx + 1].id);
+  if (idx < RECURSOS.length - 1) {
+    seleccionarRecurso(RECURSOS[idx + 1].id);
+    desplazarAlVisor();
+  }
 });
 
 document.getElementById("chk-actual").addEventListener("change", e => {
+  if (recursoActualId === "inicio") return;
   if (e.target.checked) completados.add(recursoActualId);
   else completados.delete(recursoActualId);
   guardarProgreso();
 });
 
-// Inicialización
+// Inicialización: arranca en la primera hoja con el mapa de los 7 días
 actualizarBarraAvance();
-seleccionarRecurso("r-12");
+seleccionarInicio();
 </script>
 </body>
 </html>
